@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nsakibku.github.io/sitemap.xml

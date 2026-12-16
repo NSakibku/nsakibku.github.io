@@ -1,0 +1,244 @@
+# Owner editor (Decap CMS). Sign-in: Netlify Identity, invite-only (sakib.ku16@gmail.com).
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "assets"
+public_folder: "assets"
+site_url: https://nsakibku.github.io
+logo_url: /favicon.svg
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    editor: { preview: false }
+    files:
+      - name: content
+        label: Website content
+        file: data.json
+        format: json
+        fields:
+          - label: Site settings
+            name: site
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Website address, name: url, widget: string }
+              - { label: CV file (PDF), name: cvFile, widget: file, required: false }
+              - { label: Profile photo, name: photo, widget: image, required: false }
+              - label: Colours
+                name: colors
+                widget: object
+                fields:
+                  - { label: Navy background, name: navy, widget: color }
+                  - { label: Accent (light mode), name: accent, widget: color }
+                  - { label: Accent (dark mode), name: accentDark, widget: color }
+                  - { label: Blue, name: blue, widget: color }
+          - label: About you
+            name: person
+            widget: object
+            fields:
+              - { label: Full name, name: name, widget: string }
+              - { label: Short name, name: shortName, widget: string, required: false }
+              - { label: Designation, name: designation, widget: string }
+              - { label: "Headline under your name (one part per item, shown with | dividers)", name: headline, widget: list, required: false }
+              - { label: "Research areas (shown under your affiliation)", name: researchAreas, widget: list, required: false }
+              - { label: "Affiliation (Department, University) — the last comma starts a new line", name: affiliation, widget: string, required: false }
+              - { label: Location, name: location, widget: string, required: false }
+              - { label: Email, name: email, widget: string }
+              - { label: Small line above your name, name: kicker, widget: string, required: false }
+              - { label: Intro (hero), name: intro, widget: text }
+              - { label: Research section introduction, name: researchIntro, widget: text, required: false }
+              - { label: Contact section text, name: contactIntro, widget: text, required: false }
+              - { label: Focus tags (hero), name: focus, widget: list, required: false }
+              - { label: Biography paragraphs, name: about, widget: list, field: { label: Paragraph, name: p, widget: text } }
+              - { label: Core strengths, name: strengths, widget: list, required: false }
+          - label: Research impact (citations and publications shown on the site)
+            name: metrics
+            widget: object
+            fields:
+              - { label: Total citations, name: citations, widget: number, value_type: int, required: false }
+              - { label: Publications, name: publications, widget: number, value_type: int, required: false }
+              - { label: h-index, name: hIndex, widget: number, value_type: int, required: false }
+              - { label: i10-index, name: i10, widget: number, value_type: int, required: false }
+              - { label: "As of (e.g. December 2026)", name: asOf, widget: string, required: false }
+              - { label: "Source (Google Scholar or ResearchGate)", name: source, widget: string, default: Google Scholar }
+          - label: Profile links
+            name: links
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Name, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+              - { label: Icon (lucide name, e.g. linkedin, github, atom), name: icon, widget: string, required: false }
+          - label: Education
+            name: education
+            widget: list
+            summary: "{{fields.degree}} ({{fields.period}})"
+            fields:
+              - { label: Degree, name: degree, widget: string }
+              - { label: Institution, name: place, widget: string }
+              - { label: Period, name: period, widget: string }
+              - { label: Result, name: result, widget: string, required: false }
+              - { label: Note, name: note, widget: string, required: false }
+          - label: Experience
+            name: experience
+            widget: list
+            summary: "{{fields.role}} ({{fields.period}})"
+            fields:
+              - { label: Role, name: role, widget: string }
+              - { label: Organisation, name: org, widget: string }
+              - { label: Period, name: period, widget: string }
+              - { label: Current position, name: current, widget: boolean, required: false, default: false }
+              - { label: Points, name: points, widget: list, required: false }
+          - { label: Institutional service, name: service, widget: list, required: false }
+          - label: Courses taught
+            name: courses
+            widget: list
+            required: false
+            summary: "{{fields.code}} — {{fields.term}}"
+            fields:
+              - { label: Course code, name: code, widget: string }
+              - { label: "Course title (e.g. Physics I: Mechanics, Waves and Heat)", name: title, widget: string, required: false }
+              - { label: "Term (e.g. Current semester, Spring 2027)", name: term, widget: string, required: false }
+              - { label: Department / institution, name: place, widget: string, required: false }
+              - { label: Short description, name: description, widget: text, required: false }
+              - { label: "Course content / topics (one per line item)", name: topics, widget: list, required: false }
+              - label: Course materials
+                name: materials
+                widget: list
+                required: false
+                summary: "{{fields.type}} — {{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Type, name: type, widget: select, default: Lecture slides, options: [Lecture slides, Lecture notes, Assignment, Lab sheet, Question bank, Syllabus, Reading, Other] }
+                  - { label: "Upload file (PDF, PPTX, DOCX…)", name: file, widget: file, required: false, media_folder: /assets/courses, public_folder: /assets/courses }
+                  - { label: "…or link (Google Drive, YouTube, etc.)", name: link, widget: string, required: false }
+                  - { label: Date added, name: date, widget: datetime, date_format: "D MMM YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+          - label: Featured research (top of Research section)
+            name: feature
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Small heading, name: kicker, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Main figure, name: image, widget: image, required: false }
+              - { label: Figure description (for screen readers), name: imageAlt, widget: string, required: false }
+              - { label: Caption, name: caption, widget: string, required: false }
+              - { label: Credit line, name: credit, widget: string, required: false }
+              - label: Key findings (big numbers)
+                name: findings
+                widget: list
+                required: false
+                fields:
+                  - { label: Value, name: value, widget: string }
+                  - { label: Label, name: label, widget: string }
+              - label: Image gallery
+                name: gallery
+                widget: list
+                required: false
+                fields:
+                  - { label: Image, name: image, widget: image }
+                  - { label: Description (for screen readers), name: alt, widget: string, required: false }
+                  - { label: Caption, name: caption, widget: string, required: false }
+          - label: Research interests
+            name: interests
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Icon, name: icon, widget: string, required: false }
+              - { label: Description, name: text, widget: text }
+              - { label: Tags, name: tags, widget: list, required: false }
+          - label: Publications
+            name: publications
+            widget: list
+            summary: "{{fields.year}} — {{fields.venue}}"
+            fields:
+              - { label: "Title (use <sub>25</sub> for subscripts)", name: title, widget: string }
+              - { label: Authors (in order; add "et al." as last if needed), name: authors, widget: list }
+              - { label: Journal / venue, name: venue, widget: string }
+              - { label: "Journal website (https://…)", name: journalUrl, widget: string, required: false }
+              - { label: Publisher, name: publisher, widget: string, required: false }
+              - { label: Year, name: year, widget: number, value_type: int, required: false }
+              - { label: Volume, name: volume, widget: string, required: false }
+              - { label: Pages, name: pages, widget: string, required: false }
+              - { label: "DOI (without https://doi.org/)", name: doi, widget: string, required: false }
+              - { label: Journal metric, name: metric, widget: string, required: false }
+              - { label: Status, name: status, widget: select, options: [Published, Accepted, Preprint, Under review, In preparation] }
+              - { label: First author, name: firstAuthor, widget: boolean, required: false, default: false }
+              - { label: Type (e.g. Review), name: type, widget: string, required: false }
+              - { label: Research areas, name: areas, widget: list, required: false }
+              - { label: Abstract, name: abstract, widget: text, required: false }
+              - { label: Plain-language summary, name: summary, widget: text, required: false }
+              - { label: Figure from the paper, name: image, widget: image, required: false }
+              - { label: Figure description (for screen readers), name: imageAlt, widget: string, required: false }
+              - { label: "Figure credit (e.g. © 2025 Elsevier…)", name: credit, widget: string, required: false }
+              - label: Key result chart (optional)
+                name: results
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { label: Chart title, name: title, widget: string, required: false }
+                  - { label: Unit, name: unit, widget: string, required: false }
+                  - label: Bars
+                    name: items
+                    widget: list
+                    required: false
+                    summary: "{{fields.name}}: {{fields.value}}"
+                    fields:
+                      - { label: Label, name: name, widget: string }
+                      - { label: Value, name: value, widget: number, value_type: float }
+          - label: Projects
+            name: projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Category, name: category, widget: string }
+              - { label: Icon, name: icon, widget: string, required: false }
+              - { label: Period, name: period, widget: string, required: false }
+              - { label: Summary, name: summary, widget: text }
+              - label: Details
+                name: details
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Heading, name: label, widget: string }
+                  - { label: Text, name: text, widget: text }
+              - { label: Tags, name: tags, widget: list, required: false }
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: GitHub link, name: github, widget: string, required: false }
+              - { label: Demo link, name: demo, widget: string, required: false }
+          - label: Skills
+            name: skills
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { label: Group, name: group, widget: string }
+              - { label: Icon, name: icon, widget: string, required: false }
+              - { label: Items, name: items, widget: list }
+          - label: Awards & certifications
+            name: achievements
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Awarded by, name: by, widget: string }
+              - { label: When, name: when, widget: string, required: false }
+              - { label: Icon, name: icon, widget: string, required: false }
+              - { label: Verification link, name: url, widget: string, required: false }
+              - { label: Certificate image, name: image, widget: image, required: false }
+          - label: Conferences
+            name: conferences
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Organised by, name: by, widget: string }
+              - { label: Date, name: when, widget: string }
+              - { label: Note, name: note, widget: string, required: false }
