@@ -634,7 +634,8 @@
         "Orientational (dipolar): permanent dipoles rotate to line up with the field.",
         "Interfacial (space-charge): charges pile up at grain boundaries and interfaces.",
         "As frequency rises, the slower mechanisms cannot keep up, so the dielectric constant usually falls with frequency."
-      ]
+      ],
+      "articleFrom": "Dielectric properties"
     },
     {
       "term": "MWCNTs",

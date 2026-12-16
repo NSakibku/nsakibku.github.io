@@ -725,7 +725,7 @@ const richDef = (t, g, simple) => {
   const fig = !simple && FIG[g.figure] ? `<figure class="dfig">${FIG[g.figure]}</figure>` : '';
   const numbered = pts.length && pts.every(p => /^\d+\.\s/.test(p));
   const list = !pts.length ? '' : numbered ? `<ol>${pts.map(p => `<li>${pt(String(p).replace(/^\d+\.\s/, ''))}</li>`).join('')}</ol>` : `<ul>${pts.map(p => `<li>${pt(p)}</li>`).join('')}</ul>`;
-  return `<p><b>${esc(t)}</b> ${esc(g.definition)}</p>${pts.length ? `<p class="dh">${esc(g.pointsTitle || 'Key points')}</p>${list}` : ''}${fig}${!simple && g.article ? mdArticle(g.article) : ''}`;
+  return `<p><b>${esc(t)}</b> ${esc(g.definition)}</p>${pts.length ? `<p class="dh">${esc(g.pointsTitle || 'Key points')}</p>${list}` : ''}${fig}${!simple && (g.article || (g.articleFrom && gl(g.articleFrom) || {}).article) ? mdArticle(g.article || gl(g.articleFrom).article) : ''}`;
 };
 /* long explanation written as simple markdown: ## section, ### heading, - list, **bold**, [figure: name] */
 const mdInline = s => esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g, '<$1$2>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
