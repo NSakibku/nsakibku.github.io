@@ -178,7 +178,10 @@
       "tags": [
         "XRD",
         "FTIR",
-        "FESEM / TEM",
+        "FESEM",
+        "TEM",
+        "UV–Vis DRS",
+        "VSM",
         "Raman"
       ]
     }
@@ -415,10 +418,11 @@
       "items": [
         "XRD",
         "FTIR",
-        "FESEM / TEM",
+        "FESEM",
+        "TEM",
         "UV–Vis DRS",
         "Raman spectroscopy",
-        "Magnetic property analysis",
+        "VSM (magnetic property analysis)",
         "Dielectric property analysis"
       ]
     },
@@ -693,11 +697,20 @@
     },
     {
       "term": "FTIR",
-      "definition": "Fourier-transform infrared spectroscopy. Chemical bonds absorb infrared light at characteristic frequencies, so the spectrum shows which bonds are present."
-    },
-    {
-      "term": "FESEM / TEM",
-      "definition": "Electron microscopy. FESEM images the surface shape of particles; TEM sends electrons through the sample and can resolve rows of atoms (lattice fringes)."
+      "aliases": [
+        "Fourier-transform infrared spectroscopy"
+      ],
+      "definition": "Fourier-transform infrared spectroscopy. Chemical bonds vibrate at particular frequencies and absorb infrared light at exactly those frequencies, so the absorption bands in the spectrum act as a fingerprint of the bonds and functional groups in a sample.",
+      "pointsTitle": "How it works",
+      "figure": "ftir",
+      "points": [
+        "Interferometer: infrared light is split by a beam splitter, reflected from a fixed and a moving mirror, recombined, and passed through the sample. The detector records an interferogram, the signal against mirror position.",
+        "Fourier transform: a computer converts the interferogram into a spectrum of transmittance (or absorbance) against wavenumber, usually 4000–400 cm⁻¹. All wavelengths are measured at once, so it is fast and sensitive.",
+        "Selection rule: a vibration absorbs infrared light only if it changes the dipole moment of the bond. Stretching and bending vibrations give separate bands.",
+        "Reading the spectrum: above about 1500 cm⁻¹ are functional-group bands (O–H near 3400 cm⁻¹, C=O near 1700 cm⁻¹). Below it is the fingerprint region, where metal–oxygen (M–O) bonds of oxides and ferrites appear, roughly 400–700 cm⁻¹.",
+        "Sample: a powder is usually ground with KBr and pressed into a thin, transparent pellet.",
+        "In this research: bands near 446 and 514 cm⁻¹ (Bi–O) and 570 cm⁻¹ (Fe–O) confirm the sillenite structure, and their changes with MWCNT content point to interaction between the ferrite and the nanotubes."
+      ]
     },
     {
       "term": "Raman",
@@ -716,11 +729,21 @@
     },
     {
       "term": "UV–Vis DRS",
-      "definition": "UV–visible diffuse reflectance spectroscopy. It measures how much ultraviolet and visible light a powder reflects, and is used to work out its band gap."
-    },
-    {
-      "term": "Magnetic property analysis",
-      "definition": "Measuring magnetization against an applied magnetic field (a hysteresis loop) to find properties such as saturation magnetization and coercivity."
+      "aliases": [
+        "UV-Vis DRS",
+        "UV–Vis diffuse reflectance spectroscopy"
+      ],
+      "definition": "UV–visible diffuse reflectance spectroscopy. Light scattered back from a powder is measured across the ultraviolet and visible range (about 200–800 nm). The wavelengths the powder absorbs reveal its optical band gap, which decides how much sunlight a photocatalyst can use.",
+      "pointsTitle": "How it works",
+      "figure": "tauc",
+      "points": [
+        "Why diffuse reflectance: powders scatter light instead of letting it pass straight through, so ordinary absorption measurement does not work. An integrating sphere, coated white inside, collects the light reflected in all directions.",
+        "Reference: a white standard such as BaSO₄ is measured first and taken as 100 % reflectance.",
+        "Kubelka–Munk function: F(R) = (1 − R)² / 2R turns the measured reflectance R into a quantity proportional to absorption.",
+        "Tauc plot: plot (F(R)·hν)ⁿ against photon energy hν, with n = 2 for a direct gap and n = ½ for an indirect gap. Extend the straight, rising part to the energy axis; the intercept is the band gap Eg.",
+        "Energy and wavelength: E (eV) ≈ 1240 / λ (nm), so a 2 eV gap corresponds to absorption up to about 620 nm, in the visible range.",
+        "In this research: the band gap fell from 2.31 eV to 1.93 eV as MWCNTs were added, so the composite absorbs more visible light and works better as a photocatalyst."
+      ]
     },
     {
       "term": "Dielectric property analysis",
@@ -745,6 +768,65 @@
     {
       "term": "C",
       "definition": "A general-purpose programming language, often used to write fast numerical and scientific code."
+    },
+    {
+      "term": "FESEM",
+      "aliases": [
+        "Field-emission scanning electron microscopy",
+        "SEM",
+        "FESEM / TEM"
+      ],
+      "definition": "Field-emission scanning electron microscopy. A finely focused electron beam is scanned line by line across the sample, and the electrons and X-rays it knocks out are collected to build a sharp, three-dimensional-looking image of the surface: particle shape, size, texture and how particles are spread.",
+      "pointsTitle": "How it works",
+      "figure": "sem",
+      "points": [
+        "Field-emission gun: a very sharp tungsten tip releases electrons under a strong electric field. The beam is brighter and narrower than from a heated filament, so the images stay sharp at nanometre scale.",
+        "Raster scan: scan coils sweep the beam across the surface, and the signal from each point becomes one pixel of the image.",
+        "Secondary electrons (SE): low-energy electrons from the top few nanometres of the surface. They show topography, the shape and texture of particles.",
+        "Backscattered electrons (BSE): beam electrons bounced back from the sample. Heavier elements look brighter, giving composition contrast.",
+        "EDS (EDX): the beam also makes X-rays whose energies are characteristic of each element, giving the elemental composition and element maps.",
+        "Sample: powders are fixed on conductive carbon tape; insulating samples are often coated with a thin layer of gold or carbon to stop charging.",
+        "In this research: FESEM images taken at 5 kV showed the surface morphology and dispersion of the S-BNF nanoparticles and their MWCNT composites, with EDS for composition."
+      ]
+    },
+    {
+      "term": "TEM",
+      "aliases": [
+        "Transmission electron microscopy",
+        "HRTEM"
+      ],
+      "definition": "Transmission electron microscopy. A high-energy electron beam passes through a very thin sample, and the transmitted electrons are focused into a highly magnified image. TEM shows the size and shape of individual nanoparticles and, at high resolution, the rows of atoms themselves.",
+      "pointsTitle": "How it works",
+      "figure": "tem",
+      "points": [
+        "Why electrons: at 200 kV an electron's wavelength is about 0.0025 nm, far shorter than visible light (400–700 nm), so TEM can resolve details below 0.2 nm.",
+        "Column: an electron gun, condenser lenses that shape the beam, the sample, then objective and projector lenses that magnify the image onto a screen or camera. The lenses are electromagnets, and the column is under high vacuum.",
+        "Sample: must be thinner than about 100 nm so electrons can pass through. Powders are dispersed in a solvent and a drop is dried on a carbon-coated copper grid.",
+        "Bright-field image: thicker, denser or heavier regions scatter more electrons and appear darker.",
+        "HRTEM: high-resolution images show lattice fringes. Their spacing equals the spacing d between crystal planes and can be matched with XRD.",
+        "SAED: selected-area electron diffraction gives rings for a polycrystalline sample and a spot pattern for a single crystal.",
+        "In this research: TEM (Talos F200) showed spherical to quasi-spherical BNF nanoparticles with clear lattice fringes (d ≈ 0.303 nm), confirming high crystallinity. In the composites, the nanoparticles were anchored along the outer walls of the MWCNTs, more evenly spread with in-situ growth."
+      ]
+    },
+    {
+      "term": "VSM",
+      "aliases": [
+        "Vibrating sample magnetometer",
+        "Vibrating sample magnetometry",
+        "Magnetic property analysis",
+        "VSM (magnetic property analysis)"
+      ],
+      "definition": "Vibrating sample magnetometer. The sample vibrates inside a steady magnetic field, and its own magnetic field induces a small voltage in nearby pick-up coils. That voltage is proportional to the sample's magnetization, so sweeping the applied field traces the full magnetization–field (M–H) hysteresis loop.",
+      "pointsTitle": "How it works",
+      "figure": "vsm",
+      "points": [
+        "Principle: Faraday's law of induction. The moving, magnetized sample changes the magnetic flux through the pick-up coils, and this induces a voltage.",
+        "Set-up: an electromagnet or superconducting magnet supplies the field H; a drive vibrates the sample rod at a fixed frequency; a lock-in amplifier picks out only the signal at that frequency, which makes the measurement very sensitive.",
+        "Output: magnetization M (emu/g) against applied field H (Oe). The loop gives saturation magnetization (Ms), remanence (Mr) and coercivity (Hc); the ratio Mr/Ms is the squareness.",
+        "Soft and hard magnets: a narrow loop (small Hc) means a soft magnet that is easy to magnetize and demagnetize; a wide loop means a hard magnet.",
+        "Temperature: measuring M against temperature gives transition temperatures such as the Curie temperature.",
+        "In this research: room-temperature VSM measurements up to 20 kOe (in a PPMS) showed weak ferromagnetism in S-BNF, with magnetic properties becoming softer as MWCNTs were added."
+      ]
     }
   ]
 }

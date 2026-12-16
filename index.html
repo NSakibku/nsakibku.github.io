@@ -274,6 +274,9 @@ main>section.alt{background:var(--alt)}
   .dfig .wall{fill:none;stroke:var(--acc);stroke-width:2.2}
   .dfig .liner{fill:var(--bg);stroke:var(--mute)}.dfig .sol{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
   .dfig .heat{stroke:#e2572b;stroke-width:2;fill:none}
+  .dfig .lens{fill:color-mix(in srgb,var(--ox) 16%,transparent);stroke:var(--ox);stroke-width:1.4}
+  :root[data-theme=dark] .dfig .lens{fill:rgba(156,200,245,.32);stroke:#cfe5ff;stroke-width:1.6}
+  .dfig .beam{fill:color-mix(in srgb,#e0a400 26%,transparent);stroke:none}
   .sterm{margin:3px 4px 3px 0}
   .splain{display:inline-block;margin:3px 10px 3px 0;font-size:14.5px}
   .splain+.splain::before{content:"";}
@@ -615,7 +618,69 @@ autoclave: `<svg viewBox="0 0 340 180" role="img" aria-label="Teflon-lined steel
  ${[[146,128],[166,118],[186,132],[200,112],[156,104]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4" class="dot"/>`).join('')}
  <path d="M140 172 q6 -8 0 -16 M170 172 q6 -8 0 -16 M200 172 q6 -8 0 -16" class="heat"/>
  <text x="244" y="58" class="fs">steel autoclave</text><text x="244" y="76" class="fs">Teflon liner</text><text x="244" y="120" class="fs">solution → crystals</text>
- <text x="10" y="64" class="fa">sealed:</text><text x="10" y="80" class="fs">pressure rises</text><text x="10" y="170" class="fa">heat &gt; 100 °C</text></svg>`
+ <text x="10" y="64" class="fa">sealed:</text><text x="10" y="80" class="fs">pressure rises</text><text x="10" y="170" class="fa">heat &gt; 100 °C</text></svg>`,
+ftir: `<svg viewBox="0 0 340 180" role="img" aria-label="FTIR: a Michelson interferometer sends infrared light through the sample to a detector, giving a transmittance spectrum with absorption bands">
+ <rect x="8" y="62" width="22" height="20" rx="3" class="pl"/><text x="4" y="98" class="fs">IR source</text>
+ <path d="M30 72 H150 M90 72 V22 M90 72 V122" class="ar"/><path d="M90 134 V150" class="ar" marker-end="url(#mk5)"/>
+ <path d="M78 84 L102 60" class="wall"/><text x="98" y="92" class="fs">beam splitter</text>
+ <rect x="78" y="14" width="24" height="7" class="pl"/><text x="108" y="22" class="fs">fixed mirror</text>
+ <rect x="150" y="60" width="7" height="24" class="pl"/><path d="M140 52 H168" class="ar" marker-start="url(#mk5)" marker-end="url(#mk5)"/><text x="116" y="42" class="fs">moving mirror</text>
+ <rect x="72" y="122" width="36" height="9" rx="2" class="dp"/><text x="114" y="131" class="fs">sample</text>
+ <rect x="78" y="152" width="24" height="14" rx="3" class="pl"/><text x="108" y="163" class="fs">detector → FT</text>
+ <text x="268" y="13" text-anchor="middle" class="ft">IR spectrum</text>
+ <path d="M200 22 V150 H336" class="ax"/><text x="203" y="32" class="fs">%T</text>
+ <path d="M202 40 H210 Q221 98 232 42 H279 Q286 72 293 44 H312 Q320 128 328 54 L335 58" class="cb"/>
+ <text x="207" y="112" class="fa">O–H</text><text x="272" y="88" class="fa">C=O</text><text x="296" y="140" class="fa">M–O</text>
+ <text x="198" y="163" class="fs">4000</text><text x="316" y="163" class="fs">400</text><text x="268" y="177" text-anchor="middle" class="fs">wavenumber (cm⁻¹)</text>
+ <defs><marker id="mk5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+tem: `<svg viewBox="0 0 340 180" role="img" aria-label="TEM column: electron gun, condenser lens, thin sample, objective and projector lenses and a screen; inset of lattice fringes">
+ <path d="M116 22 H124 L138 46 L124 78 L142 98 L121 112 L136 130 L164 164 H76 L104 130 L119 112 L98 98 L116 78 L102 46 Z" class="beam"/>
+ <rect x="106" y="6" width="28" height="16" rx="3" class="pl"/>
+ <ellipse cx="120" cy="46" rx="28" ry="5" class="lens"/><rect x="94" y="76" width="52" height="4" class="dp"/>
+ <ellipse cx="120" cy="98" rx="32" ry="5" class="lens"/><ellipse cx="120" cy="130" rx="28" ry="5" class="lens"/>
+ <rect x="66" y="164" width="108" height="7" class="pl"/>
+ <text x="172" y="18" class="fs">electron gun (~200 kV)</text><text x="172" y="50" class="fs">condenser lens</text>
+ <text x="172" y="82" class="fa">thin sample (&lt;100 nm)</text><text x="172" y="102" class="fs">objective lens</text>
+ <text x="172" y="134" class="fs">projector lens</text><text x="180" y="172" class="fs">screen / camera</text>
+ <rect x="6" y="32" width="58" height="58" class="liner"/>
+ ${[0,1,2,3,4,5,6].map(i => `<path d="M8 ${44 + i*7} L62 ${38 + i*7}" class="wall" style="stroke-width:2.6"/>`).join('')}
+ <text x="4" y="104" class="fs">HRTEM fringes</text><text x="4" y="118" class="fa">d ≈ 0.303 nm</text></svg>`,
+sem: `<svg viewBox="0 0 340 180" role="img" aria-label="FESEM: a focused electron beam is scanned across the sample surface; secondary electrons give the image and X-rays give the composition (EDS)">
+ <path d="M90 8 H150 L132 70 H108 Z" class="pl"/><path d="M116 10 H124 L121 116 H119 Z" class="beam"/><path d="M120 12 V116" class="ar"/>
+ <rect x="104" y="36" width="6" height="12" class="dp"/><rect x="130" y="36" width="6" height="12" class="dp"/>
+ <text x="156" y="16" class="fs">field-emission gun</text><text x="156" y="46" class="fs">scan coils</text>
+ <path d="M104 84 H136" class="ar" marker-start="url(#mk6)" marker-end="url(#mk6)"/><text x="40" y="88" class="fs">raster scan</text>
+ <path d="M40 142 V122 q10 -14 20 0 q10 -18 20 0 q10 -12 20 0 q10 -16 20 0 q10 -14 20 0 q10 -18 20 0 q10 -12 20 0 q10 -16 20 0 q10 -14 20 0 V142 Z" class="pt"/>
+ <text x="130" y="158" text-anchor="middle" class="fs">sample surface</text>
+ <path d="M124 116 L194 66" class="ar dash" marker-end="url(#mk6)"/><rect x="196" y="52" width="30" height="18" rx="3" class="pl"/>
+ <text x="232" y="60" class="fs">SE detector</text><text x="232" y="74" class="fa">→ image</text>
+ <path d="M126 118 L232 102" class="ar sun dash" marker-end="url(#mk6)"/><rect x="236" y="92" width="28" height="16" rx="3" class="pl"/>
+ <text x="270" y="100" class="fs">EDS</text><text x="270" y="114" class="fa">→ elements</text>
+ <defs><marker id="mk6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+tauc: `<svg viewBox="0 0 340 180" role="img" aria-label="UV–Vis DRS: an integrating sphere collects light reflected from a powder; a Tauc plot extrapolated to the energy axis gives the band gap">
+ <text x="74" y="13" text-anchor="middle" class="ft">Integrating sphere</text>
+ <circle cx="74" cy="84" r="48" class="liner"/>
+ <path d="M74 20 V122" class="ar sun" marker-end="url(#mk7)"/><text x="80" y="32" class="fs">light</text>
+ <path d="M70 126 L44 90 M78 126 L106 92 M74 126 L58 70 M74 126 L94 66" class="ar dash"/>
+ <rect x="58" y="130" width="32" height="8" rx="2" class="dp"/><text x="74" y="152" text-anchor="middle" class="fs">powder sample</text>
+ <rect x="120" y="78" width="12" height="14" rx="2" class="pl"/><text x="136" y="74" class="fs">detector</text>
+ <path d="M198 20 V150 H336" class="ax"/><text x="202" y="16" class="fs">(F(R)·hν)ⁿ</text><text x="300" y="166" class="fs">hν (eV)</text>
+ <text x="206" y="46" class="fs">F(R) = (1−R)² / 2R</text>
+ <path d="M202 144 Q248 142 266 128 L298 52 L310 26" class="cb"/><path d="M304 38 L258 150" class="ar dash"/>
+ <circle cx="258" cy="150" r="3.5" class="dot"/><text x="250" y="166" class="fa">Eg</text>
+ <defs><marker id="mk7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+vsm: `<svg viewBox="0 0 340 180" role="img" aria-label="VSM: a sample vibrates between the poles of an electromagnet and induces a voltage in pick-up coils proportional to its magnetization">
+ <rect x="36" y="58" width="54" height="64" rx="3" class="pl"/><rect x="210" y="58" width="54" height="64" rx="3" class="pl"/>
+ <text x="63" y="96" text-anchor="middle" class="ft">N</text><text x="237" y="96" text-anchor="middle" class="ft">S</text>
+ <text x="63" y="50" text-anchor="middle" class="fs">electromagnet</text><text x="237" y="50" text-anchor="middle" class="fs">electromagnet</text>
+ <rect x="130" y="6" width="40" height="16" rx="3" class="pl"/><text x="176" y="18" class="fs">vibration drive</text>
+ <path d="M150 22 V84" class="ax" style="stroke-width:2.4"/><circle cx="150" cy="90" r="7" class="dot"/>
+ <path d="M134 74 V106" class="ar" marker-start="url(#mk8)" marker-end="url(#mk8)"/>
+ ${[110,118,182,190].map(x => `<ellipse cx="${x}" cy="90" rx="4" ry="13" class="wall" style="stroke-width:1.8"/>`).join('')}
+ <text x="150" y="126" text-anchor="middle" class="fs">pick-up coils</text>
+ <path d="M96 140 H204" class="ar" marker-end="url(#mk8)"/><text x="210" y="144" class="fa">H</text>
+ <text x="150" y="168" text-anchor="middle" class="fa">coil voltage ∝ magnetization M  →  M–H loop</text>
+ <defs><marker id="mk8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`
 };
 
 const richDef = (t, g, simple) => {
