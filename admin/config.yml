@@ -153,7 +153,8 @@ collections:
               - { label: "Other spellings that should show this definition", name: aliases, widget: list, required: false }
               - { label: "Heading for the list (e.g. Types, Key points)", name: pointsTitle, widget: string, required: false }
               - { label: "List items (start with 'Name: ' to make the name bold)", name: points, widget: list, required: false }
-              - { label: Diagram, name: figure, widget: select, required: false, options: ["", bandgap, hysteresis, polarization, photocatalysis, bragg, nanotube, autoclave, ftir, sem, tem, tauc, vsm, dielectric] }
+              - { label: "Full explanation (optional). Use ## for sections, ### for headings, - for lists, **bold** for equations, [figure: nyquist] for a diagram", name: article, widget: markdown, required: false }
+              - { label: Diagram, name: figure, widget: select, required: false, options: ["", bandgap, hysteresis, polarization, photocatalysis, bragg, nanotube, autoclave, ftir, sem, tem, tauc, vsm, dielectric, jonscher, nyquist, debye] }
           - label: Research interests
             name: interests
             widget: list

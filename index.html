@@ -274,6 +274,17 @@ main>section.alt{background:var(--alt)}
   .dfig .wall{fill:none;stroke:var(--acc);stroke-width:2.2}
   .dfig .liner{fill:var(--bg);stroke:var(--mute)}.dfig .sol{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
   .dfig .heat{stroke:#e2572b;stroke-width:2;fill:none}
+  .art-full{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .art-full>summary{cursor:pointer;font:600 13.5px var(--sans);color:var(--acc);list-style:none;display:inline-flex;gap:6px;align-items:center}
+  .art-full>summary::before{content:"▸";transition:transform .2s}.art-full[open]>summary::before{transform:rotate(90deg)}
+  .art-full>summary span{font-weight:400;color:var(--mute)}
+  .asec{border:1px solid var(--line);background:var(--bg);margin-top:6px}
+  .asec>summary{cursor:pointer;padding:8px 12px;font:600 13.5px var(--sans);color:var(--ink);list-style:none;position:relative;padding-right:28px}
+  .asec>summary::after{content:"+";position:absolute;right:12px;top:6px;font-size:16px;color:var(--acc)}.asec[open]>summary::after{content:"−"}
+  .asec>summary::-webkit-details-marker,.art-full>summary::-webkit-details-marker{display:none}
+  .abody{padding:2px 14px 12px}.def .abody p,.theme .def .abody p{margin:9px 0 0;font-size:14px;line-height:1.6}.def .abody li{font-size:13.5px}.abody ul{margin:6px 0 0}
+  .abody h5{font:600 13px var(--sans);color:var(--acc);margin:14px 0 0}
+  .abody .eq{text-align:center;font:500 15px/1.5 var(--sans);color:var(--ink);background:var(--alt);padding:8px 10px;margin:10px 0;border-left:3px solid var(--acc);overflow-x:auto}
   .dfig .lens{fill:color-mix(in srgb,var(--ox) 16%,transparent);stroke:var(--ox);stroke-width:1.4}
   :root[data-theme=dark] .dfig .lens{fill:rgba(156,200,245,.32);stroke:#cfe5ff;stroke-width:1.6}
   .dfig .beam{fill:color-mix(in srgb,#e0a400 26%,transparent);stroke:none}
@@ -687,7 +698,25 @@ dielectric: `<svg viewBox="0 0 340 180" role="img" aria-label="Dielectric consta
  <path d="M34 142 H82 Q92 108 102 142 H152 Q162 110 172 142 H220 Q230 112 240 142 H280 Q290 114 300 142 H330" class="ar dash"/><text x="36" y="136" class="fa">tan δ</text>
  <text x="36" y="32" class="fa">interfacial</text><text x="100" y="54" class="fa">orientational</text><text x="172" y="80" class="fa">ionic</text><text x="238" y="102" class="fa">electronic</text>
  <text x="40" y="164" class="fs">Hz–kHz</text><text x="104" y="164" class="fs">MHz–GHz</text><text x="184" y="164" class="fs">IR</text><text x="244" y="164" class="fs">visible–UV</text>
- <text x="182" y="177" text-anchor="middle" class="fs">frequency (log scale) →</text></svg>`
+ <text x="182" y="177" text-anchor="middle" class="fs">frequency (log scale) →</text></svg>`,
+jonscher: `<svg viewBox="0 0 340 180" role="img" aria-label="Jonscher power law: conductivity is flat at low frequency (DC plateau) and rises as a power of frequency at high frequency">
+ <path d="M40 18 V150 H334" class="ax"/><text x="4" y="30" class="fa">log σ′</text><text x="292" y="168" class="fs">log ω</text>
+ <path d="M150 120 H326" class="ar dash"/><path d="M44 120 H150 Q192 120 222 96 L322 28" class="cb"/>
+ <text x="56" y="110" class="fa">σdc plateau</text><text x="60" y="140" class="fs">long-range transport</text>
+ <text x="270" y="96" class="fa">Bωˢ</text><text x="270" y="110" class="fs">(slope s)</text><text x="200" y="140" class="fs">dispersive region</text></svg>`,
+nyquist: `<svg viewBox="0 0 340 180" role="img" aria-label="Nyquist plot with a small high-frequency semicircle for the grains, a larger semicircle for the grain boundaries and a low-frequency electrode spur">
+ <path d="M30 18 V150 H334" class="ax"/><text x="4" y="28" class="fa">−Z″</text><text x="318" y="168" class="fa">Z′</text>
+ <path d="M40 150 A40 40 0 0 1 120 150" class="vb"/><path d="M120 150 A70 70 0 0 1 260 150" class="cb"/><path d="M260 150 L316 62" class="cb dash"/>
+ <text x="80" y="102" text-anchor="middle" class="fs">grains</text><text x="190" y="72" text-anchor="middle" class="fs">grain boundaries</text><text x="270" y="56" class="fs">electrode</text>
+ <text x="72" y="166" class="fs">Rg</text><text x="180" y="166" class="fs">Rgb</text>
+ <path d="M300 30 H230" class="ar" marker-end="url(#mk9)"/><text x="236" y="22" class="fs">frequency rises</text>
+ <defs><marker id="mk9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+debye: `<svg viewBox="0 0 340 180" role="img" aria-label="Debye relaxation: the real permittivity steps down from the static to the high-frequency value while the imaginary part peaks at omega tau equals one">
+ <path d="M30 18 V150 H334" class="ax"/><text x="290" y="168" class="fs">log ω</text>
+ <path d="M34 40 H120 C170 40 190 130 240 130 H330" class="cb"/>
+ <path d="M34 146 C120 146 150 78 180 78 C210 78 240 146 330 146" class="vb"/>
+ <path d="M180 78 V150" class="ar dash"/><text x="186" y="164" class="fa">ωτ = 1</text>
+ <text x="36" y="34" class="fa">εₛ</text><text x="128" y="34" class="fs">ε′</text><text x="306" y="124" class="fa">ε∞</text><text x="196" y="74" class="fs">ε″</text></svg>`
 };
 
 const richDef = (t, g, simple) => {
@@ -696,8 +725,19 @@ const richDef = (t, g, simple) => {
   const fig = !simple && FIG[g.figure] ? `<figure class="dfig">${FIG[g.figure]}</figure>` : '';
   const numbered = pts.length && pts.every(p => /^\d+\.\s/.test(p));
   const list = !pts.length ? '' : numbered ? `<ol>${pts.map(p => `<li>${pt(String(p).replace(/^\d+\.\s/, ''))}</li>`).join('')}</ol>` : `<ul>${pts.map(p => `<li>${pt(p)}</li>`).join('')}</ul>`;
-  return `<p><b>${esc(t)}</b> ${esc(g.definition)}</p>${pts.length ? `<p class="dh">${esc(g.pointsTitle || 'Key points')}</p>${list}` : ''}${fig}`;
+  return `<p><b>${esc(t)}</b> ${esc(g.definition)}</p>${pts.length ? `<p class="dh">${esc(g.pointsTitle || 'Key points')}</p>${list}` : ''}${fig}${!simple && g.article ? mdArticle(g.article) : ''}`;
 };
+/* long explanation written as simple markdown: ## section, ### heading, - list, **bold**, [figure: name] */
+const mdInline = s => esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g, '<$1$2>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const mdBlocks = src => String(src).trim().split(/\n\s*\n/).map(b => { b = b.trim(); const ls = b.split('\n');
+  if (/^###\s/.test(b)) return `<h5>${mdInline(b.replace(/^###\s+/, ''))}</h5>`;
+  const f = b.match(/^\[figure:\s*(\w+)\]$/); if (f) return FIG[f[1]] ? `<figure class="dfig">${FIG[f[1]]}</figure>` : '';
+  if (ls.every(l => /^[-•]\s/.test(l.trim()))) return `<ul>${ls.map(l => `<li>${mdInline(l.trim().replace(/^[-•]\s+/, ''))}</li>`).join('')}</ul>`;
+  const eq = b.match(/^\*\*([^\n]+)\*\*$/); if (eq && !/:\*\*/.test(b)) return `<p class="eq">${mdInline(eq[1]).replace(/\*\*/g, '')}</p>`;
+  return `<p>${mdInline(b)}</p>`; }).join('');
+const mdArticle = src => { const secs = String(src).split(/^##\s+/m).filter(s => s.trim());
+  return `<details class="art-full"><summary>Read the full explanation <span>(${secs.length} sections)</span></summary>${secs.map(s => { const i = s.indexOf('\n');
+    return `<details class="asec"><summary>${mdInline(i < 0 ? s : s.slice(0, i))}</summary><div class="abody">${mdBlocks(i < 0 ? '' : s.slice(i))}</div></details>`; }).join('')}</details>`; };
 /* theme */
 const root = document.documentElement;
 try { const t = localStorage.getItem('ns-theme'); if (t) root.dataset.theme = t; } catch (e) {}
