@@ -51,7 +51,7 @@ p{margin:0}img{max-width:100%;display:block}
 svg.lucide{width:17px;height:17px;flex:none}
 .kicker{font:600 12.5px var(--sans);letter-spacing:.02em;color:var(--acc)}
 /* Justified body text: explanations, summaries and descriptions (not headings, labels or lists of names) */
-.hero .st,.prose p,#resIntro,.feat .tx>p:not(.kicker):not(.credit),.theme p:not(.kw),.fp .sum,.abs,.proj .sum,.proj dd,.course .cb>p,.hc p,.tl .o,.tl ul li,.gal figcaption,.foot p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3}
+.hero .st,.prose p,#resIntro,.feat .tx>p:not(.kicker):not(.credit),.theme p:not(.kw),.fp .sum,.abs,.proj dd,.course .cb>p,.gal figcaption,.foot p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -161,14 +161,18 @@ svg.lucide{width:17px;height:17px;flex:none}
 
 <!-- ============ BODY LAYOUT ============ -->
 <style>
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(36px,5vw,72px);padding-block:56px 24px}
-section{padding-bottom:52px;margin-bottom:52px;border-bottom:1px solid var(--line)}
-section:last-child{border-bottom:0;margin-bottom:0}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.sh h2{font-size:clamp(32px,3.6vw,40px);font-weight:500}
+main>section{padding-block:clamp(56px,7vw,92px);scroll-margin-top:58px}
+main>section.alt{background:var(--alt)}
+.sh{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;background:var(--acc)}
+.sh h2{font-size:clamp(34px,4vw,46px);font-weight:500}
+.sh .sd{color:var(--mute);font-size:15.5px;max-width:52ch;margin:0;padding-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:980px){.split{grid-template-columns:1fr}}
 .prose p{color:var(--body);margin-bottom:14px;max-width:70ch}
 .label{font:600 13px var(--sans);color:var(--mute);margin:30px 0 10px}
 .rail{position:sticky;top:82px;align-self:start;display:grid;gap:18px}
+.rail .box{box-shadow:0 18px 40px -30px rgba(0,33,71,.45)}
 .box{border:1px solid var(--line);border-top:3px solid var(--ox);padding:18px 20px;background:var(--bg)}
 :root[data-theme=dark] .box{border-top-color:var(--acc)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .box{border-top-color:var(--acc)}}
@@ -179,9 +183,9 @@ section:last-child{border-bottom:0;margin-bottom:0}
 .cl svg{color:var(--mute)}
 .copy{margin-left:auto;background:none;border:0;color:var(--mute);cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:3px}.copy:hover{color:var(--acc);background:var(--alt)}
 .crs li{display:block;padding:8px 0}.crs b{font-weight:600}.crs small{display:block;color:var(--mute);font-size:13px}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.rail{position:static;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+@media(max-width:980px){.rail{position:static;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 </style>
-<div class="w layout" id="top">
+<div id="top">
  <main id="main">
 
   <!-- BIOGRAPHY -->
@@ -192,39 +196,48 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .rec li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);color:var(--body)}
   .rec time{font:600 14px var(--sans);color:var(--acc)}
   </style>
-  <section id="about" aria-labelledby="hAbout">
-   <div class="sh"><h2 id="hAbout">Biography</h2></div>
-   <div class="prose bio" id="bio"></div>
-   <p class="label">Recent</p>
-   <ul class="rec" id="news"></ul>
-  </section>
+  <section id="about" aria-labelledby="hAbout"><div class="w split">
+   <div>
+    <div class="sh"><h2 id="hAbout">Biography</h2></div>
+    <div class="prose bio" id="bio"></div>
+    <p class="label">Recent</p>
+    <ul class="rec" id="news"></ul>
+   </div>
+   <aside class="rail" aria-label="At a glance">
+  <div class="box"><h3>Contact</h3><ul class="cl" id="pContacts"></ul></div>
+  <div class="box"><h3>Profiles</h3><ul class="cl" id="pProfiles"></ul></div>
+  <div class="box" id="railCourses"><h3>Teaching this semester</h3><ul class="cl crs" id="railCrs"></ul></div>
+ </aside>
+  </div></section>
 
   <!-- RESEARCH -->
   <style>
-  .feat{background:var(--ox);color:#fff;margin-bottom:16px;overflow:hidden}
+  .feat{background:var(--ox);color:#fff;margin-bottom:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);box-shadow:0 30px 60px -40px rgba(0,33,71,.7)}
+  .feat figure{display:flex;align-items:center;justify-content:center}
+  @media(max-width:980px){.feat{grid-template-columns:1fr}}
   .feat figure{margin:0;background:#fff;padding:18px 18px 10px}
   .feat figure img{width:100%;height:auto;margin:0 auto;max-width:640px}
-  .feat .tx{padding:26px 30px 28px}
+  .feat .tx{padding:clamp(24px,3vw,40px);align-self:center}
   .finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid rgba(255,255,255,.18)}
   .finds div{padding:16px 18px 0 0}.finds div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
   .finds b{display:block;font:500 30px/1.1 var(--disp);color:var(--sky)}.finds span{font-size:13.5px;color:#c9d5e4;line-height:1.4;display:block;margin-top:4px}
   .credit{font-size:12px;color:var(--mute);margin-top:6px}
   .feat .credit{color:#8fa3bf;margin-top:16px}
-  .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:30px}
-  .gal figure{margin:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}
+  .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:44px}
+  .gal figure{margin:0;background:var(--bg);border:1px solid var(--line);padding:10px}.gal img{width:100%;height:auto;max-height:440px;object-fit:contain;background:#fff}
   .gal figcaption{font-size:14px;color:var(--body);margin-top:8px;line-height:1.5}
   @media(max-width:700px){.finds{grid-template-columns:1fr}.finds div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.18)}.finds div{padding:12px 0}}
   .feat .kicker{color:var(--sky)}
   .feat h3{font-size:26px;font-weight:500;margin:8px 0 10px}
   .feat p{color:#c9d5e4;font-size:15.5px}
   .feat .cap{font-size:12.5px;color:#8fa3bf;margin-top:12px}
-  .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .themes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+  .themes .theme{grid-column:span 2}
+  .themes .theme:nth-child(4):nth-last-child(2),.themes .theme:nth-child(5):last-child{grid-column:span 3}
   .theme{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
-  .theme:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
-  .theme:last-child:nth-child(odd) .art{height:auto;flex:0 0 46%;min-height:150px}
-  .theme:last-child:nth-child(odd) .art.photo{border-bottom:0;border-right:3px solid #002147}
+  @media(max-width:1100px) and (min-width:601px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.themes .theme,.themes .theme:nth-child(4):nth-last-child(2),.themes .theme:nth-child(5):last-child{grid-column:auto}.themes .theme:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.themes .theme:last-child:nth-child(odd) .art{height:auto;flex:0 0 46%;min-height:150px}}
   .theme:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 22px 40px -26px rgba(0,33,71,.55)}
-  .theme .art{position:relative;height:118px;background:linear-gradient(135deg,#002147 0%,#0a2d5c 60%,#0e4a7a 100%);overflow:hidden}
+  .theme .art{position:relative;height:132px;background:linear-gradient(135deg,#002147 0%,#0a2d5c 60%,#0e4a7a 100%);overflow:hidden}
   .theme .art::after{content:"";position:absolute;inset:0;background:radial-gradient(260px 120px at 85% 10%,rgba(127,211,234,.22),transparent 70%)}
   .theme .art svg{position:absolute;inset:0;width:100%;height:100%}
   .theme .art.photo{margin:0;background:#fff;height:auto;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:3px solid #002147}
@@ -238,20 +251,19 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .theme p{color:var(--body);font-size:15.5px}
   .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
   .kw span{font:500 12.5px var(--sans);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
-  @media(max-width:600px){.themes{grid-template-columns:1fr}.theme:last-child:nth-child(odd){grid-column:auto;flex-direction:column}.theme:last-child:nth-child(odd) .art{height:118px;min-height:0;flex:none}.theme:last-child:nth-child(odd) .art.photo{height:auto;border-right:0;border-bottom:3px solid #002147}}
+  @media(max-width:600px){.themes{grid-template-columns:1fr}.themes .theme,.themes .theme:nth-child(4):nth-last-child(2),.themes .theme:nth-child(5):last-child{grid-column:auto}}
   @media(max-width:760px){.themes{grid-template-columns:1fr}}@media(max-width:520px){.gal{grid-template-columns:1fr}}
   </style>
-  <section id="research" aria-labelledby="hRes">
-   <div class="sh"><h2 id="hRes">Research</h2></div>
-   <p class="prose" id="resIntro" style="margin-bottom:24px;color:var(--body)"></p>
+  <section id="research" aria-labelledby="hRes"><div class="w">
+   <div class="sh"><h2 id="hRes">Research</h2><p class="sd" id="sd-research">Functional oxide nanomaterials, from synthesis and crystal structure to optical, magnetic and dielectric response.</p></div>
    <div class="feat" id="feat" hidden></div>
    <div class="gal" id="gal"></div>
    <div class="themes" id="themes"></div>
-  </section>
+  </div></section>
 
   <!-- PUBLICATIONS -->
   <style>
-  .fp{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;padding:24px;background:var(--alt);margin-bottom:26px}
+  .fp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3vw,40px);padding:clamp(20px,3vw,32px);background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--ox);margin-bottom:34px;box-shadow:0 24px 50px -40px rgba(0,33,71,.6)}
   .fp .pic{margin:0}.fp .pic img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
   .fp .pic figcaption{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
   .fp .jl{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);color:var(--link);text-decoration:none;margin-top:8px}.fp .jl:hover{text-decoration:underline}
@@ -267,14 +279,18 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .fp .t{font:500 23px/1.25 var(--disp);color:var(--ink);margin:6px 0 8px}
   .fp .a,.pub .a{color:var(--mute);font-size:14.5px}.fp .a b,.pub .a b{color:var(--ink);font-weight:600}
   .fp .v,.pub .v{font-size:14.5px;color:var(--body)}.fp em,.pub em{font-family:var(--disp);font-size:16.5px}
-  .tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}
+  .pubgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:12px}
+  .pubside{position:sticky;top:82px;background:var(--bg);border:1px solid var(--line);padding:18px}
+  .tools{display:grid;grid-template-columns:1fr;gap:8px}
+  #pubList .yearh:first-child{margin-top:0}
+  @media(max-width:900px){.pubgrid{grid-template-columns:1fr}.pubside{position:static}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}}
   input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;min-height:44px;padding:9px 12px;width:100%}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
   .count{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:10px 0 0}
   .linkbtn{background:none;border:0;color:var(--link);font:500 14px var(--sans);cursor:pointer;padding:0}
   .yearh{display:flex;align-items:center;gap:14px;font:500 24px var(--disp);color:var(--ink);margin:28px 0 2px}
   .yearh::after{content:"";flex:1;height:1px;background:var(--line)}
-  .pub{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .pub{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
   .pub:last-child{border-bottom:0}
   .pub .n{font:500 13px var(--sans);color:var(--mute);padding-top:4px}
   .pub .t{font:500 19.5px/1.35 var(--disp);color:var(--ink)}
@@ -290,11 +306,13 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .abs{margin-top:8px;color:var(--body);font-size:15px}
   .empty{padding:24px 0;color:var(--mute)}
   .legend{font-size:13.5px;color:var(--mute);margin-top:18px}
-  @media(max-width:760px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}.fp{grid-template-columns:1fr}.fp .pic{max-width:260px}}
+  @media(max-width:760px){.fp{grid-template-columns:1fr}.fp .pic{max-width:260px}}
   </style>
-  <section id="publications" aria-labelledby="hPub">
-   <div class="sh"><h2 id="hPub">Publications</h2></div>
+  <section id="publications" class="alt" aria-labelledby="hPub"><div class="w">
+   <div class="sh"><h2 id="hPub">Publications</h2><p class="sd" id="sd-publications"></p></div>
    <div class="fp" id="featPub"></div>
+   <div class="pubgrid"><aside class="pubside">
+   <p class="label" style="margin-top:0">Browse</p>
    <div class="tools" role="search">
     <label><span class="sr">Search publications</span><input id="pq" type="search" placeholder="Search title, author or journal" autocomplete="off"></label>
     <label><span class="sr">Year</span><select id="py"><option value="">All years</option></select></label>
@@ -302,17 +320,20 @@ section:last-child{border-bottom:0;margin-bottom:0}
     <label><span class="sr">Status</span><select id="ps"><option value="">All statuses</option></select></label>
    </div>
    <div class="count"><span id="pcount" aria-live="polite"></span><button class="linkbtn" id="preset" type="button" hidden>Clear filters</button></div>
-   <div id="pubList"></div>
-   <p class="legend">Full and current list on <a id="scholarLink" href="https://scholar.google.com/citations?user=9tuXDS8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-  </section>
+   </aside>
+   <div><div id="pubList"></div>
+   <p class="legend">Full and current list on <a id="scholarLink" href="https://scholar.google.com/citations?user=9tuXDS8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p></div></div>
+  </div></section>
 
   <!-- PROJECTS -->
   <style>
   .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
   .filters button{min-height:38px;padding:0 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:500 14px var(--sans);cursor:pointer}
   .filters button[aria-pressed=true]{color:#fff;background:var(--ox);border-color:var(--ox)}
-  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .proj{border:1px solid var(--line);padding:20px 22px;background:var(--bg)}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px}
+  .proj{border:1px solid var(--line);border-top:3px solid var(--ox);padding:22px 22px 20px;background:var(--bg);transition:transform .25s,box-shadow .25s}
+  .proj:hover{transform:translateY(-3px);box-shadow:0 20px 40px -30px rgba(0,33,71,.55)}
+  :root[data-theme=dark] .proj{border-top-color:var(--acc)}
   .proj summary{list-style:none;cursor:pointer}.proj summary::-webkit-details-marker{display:none}
   .proj .meta{font:500 12.5px var(--sans);color:var(--acc)}
   .proj h3{font-size:22px;font-weight:500;margin:6px 0}
@@ -321,13 +342,13 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .proj[open] .more svg{rotate:90deg}.proj[open]{grid-column:1/-1}
   .proj dl{margin:14px 0 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
   .proj dt{font:600 13px var(--sans);color:var(--mute);padding-top:2px}.proj dd{margin:0;color:var(--body)}
-  @media(max-width:700px){.pgrid{grid-template-columns:1fr}.proj dl{grid-template-columns:1fr;gap:2px}.proj dd{margin-bottom:8px}}
+  @media(max-width:700px){.proj dl{grid-template-columns:1fr;gap:2px}.proj dd{margin-bottom:8px}}
   </style>
-  <section id="projects" aria-labelledby="hProj">
-   <div class="sh"><h2 id="hProj">Projects</h2></div>
+  <section id="projects" aria-labelledby="hProj"><div class="w">
+   <div class="sh"><h2 id="hProj">Projects</h2><p class="sd" id="sd-projects">Thesis research, a conference presentation and undergraduate field studies.</p></div>
    <div class="filters" id="projFilters" role="group" aria-label="Filter projects"></div>
    <div class="pgrid" id="projList"></div>
-  </section>
+  </div></section>
 
   <!-- APPOINTMENTS + EDUCATION -->
   <style>
@@ -343,20 +364,38 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .tl ul{margin:6px 0 0;padding-left:18px;color:var(--body);font-size:15px}
   .tl .r{font:500 14px var(--sans);margin-top:6px;color:var(--ink)}.tl .r span{color:var(--acc)}
   .cur{font:600 11.5px var(--sans);color:#fff;background:var(--ox);padding:2px 7px;margin-left:8px;vertical-align:middle}
-  .two-sec{display:grid;grid-template-columns:1fr;gap:0}
+  .ae{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+  .aecol{background:var(--bg);border:1px solid var(--line);padding:clamp(20px,2.6vw,30px)}
+  .colh{display:flex;align-items:center;gap:10px;font:600 14px var(--sans);color:var(--mute);margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .colh svg{color:var(--acc)}
+  .ae .tl>li{grid-template-columns:118px minmax(0,1fr);gap:4px 22px}
+  .ae .tl>li::before,.ae .tl>li::after{left:118px}
+  .ae .tl>li::before{margin-left:10px}.ae .tl>li::after{margin-left:6px}
+  .ae .tl .d{font-size:13px}
+  .ae .tl h3{font-size:20px}
+  @media(max-width:980px){.ae{grid-template-columns:1fr}}
+  @media(max-width:600px){.aecol{padding:18px 16px}.ae .tl>li{grid-template-columns:1fr;padding-left:22px}.ae .tl>li::before,.ae .tl>li::after{left:0}.ae .tl>li::before{margin-left:4px}.ae .tl>li::after{margin-left:0}.ae .tl .d{text-align:left}}
   @media(max-width:600px){.tl>li{grid-template-columns:1fr;padding-left:22px}.tl>li::before,.tl>li::after{left:0}.tl .d{text-align:left}.tl>li>div{padding-left:0}}
   </style>
-  <section id="appointments" aria-labelledby="hApp">
-   <div class="sh"><h2 id="hApp">Appointments</h2></div><ul class="tl" id="xpList"></ul>
-   <p class="label" id="education" style="scroll-margin-top:80px">Education</p><ul class="tl" id="eduList"></ul>
-  </section>
+  <section id="appointments" class="alt" aria-labelledby="hApp"><div class="w">
+   <div class="sh"><h2 id="hApp">Appointments &amp; education</h2><p class="sd" id="sd-appointments">Academic posts, research positions and degrees.</p></div>
+   <div class="ae">
+    <div class="aecol"><h3 class="colh"><i data-lucide="briefcase"></i>Appointments</h3><ul class="tl" id="xpList"></ul></div>
+    <div class="aecol" id="education" style="scroll-margin-top:80px"><h3 class="colh"><i data-lucide="graduation-cap"></i>Education</h3><ul class="tl" id="eduList"></ul></div>
+   </div>
+  </div></section>
 
   <!-- TEACHING -->
   <style>
-  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 44px}
+  .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,32px);margin-top:34px}
+  .tcol{border-top:3px solid var(--ox);padding-top:18px}
+  :root[data-theme=dark] .tcol{border-top-color:var(--acc)}
+  .tcol .colh{border-bottom:0;padding-bottom:0;margin-bottom:12px}
+  @media(max-width:980px){.cols3{grid-template-columns:1fr}}
   .plain{list-style:none;padding:0;margin:0}.plain li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--body)}.plain li:first-child{border-top:0}
-  .courses{display:grid;gap:12px;margin-bottom:6px}
-  .course{border:1px solid var(--line);border-left:3px solid var(--ox)}
+  .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:10px}
+  .course[open]{grid-column:1/-1}
+  .course{border:1px solid var(--line);border-left:3px solid var(--ox);background:var(--bg)}
   :root[data-theme=dark] .course{border-left-color:var(--acc)}
   .course summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 18px}
   .course summary::-webkit-details-marker{display:none}
@@ -375,42 +414,50 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .mats small{grid-column:2;color:var(--mute);font-size:12.5px}
   .none{color:var(--mute);font-size:14.5px}
   @media(max-width:700px){.course .cb{grid-template-columns:1fr}}
-  .skills{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 24px}
-  .skills dt,.skills dd{padding:10px 0;border-top:1px solid var(--line);margin:0}
-  .skills dt{font:600 13.5px var(--sans);color:var(--mute);padding-top:12px}.skills dd{font-size:15.5px;color:var(--body)}
-  .skills dt:first-of-type,.skills dd:first-of-type{border-top:0}
-  @media(max-width:700px){.cols{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.skills dd{border-top:0;padding-top:0}}
+  .skills{display:grid;grid-template-columns:1fr;gap:0}
+  .skills dt,.skills dd{margin:0}
+  .skills dt{padding-top:12px;border-top:1px solid var(--line)}
+  .skills dd{padding:4px 0 12px}
+  .skills dt{font:600 13px var(--sans);color:var(--acc)}.skills dd{font-size:15px;color:var(--body)}
+  .skills dt:first-of-type{border-top:0;padding-top:0}
+  
   </style>
-  <section id="teaching" aria-labelledby="hTeach">
-   <div class="sh"><h2 id="hTeach">Teaching &amp; service</h2></div>
-   <p class="label" style="margin-top:0" id="courseLbl">Courses this semester · open a course for its content and materials</p>
+  <section id="teaching" aria-labelledby="hTeach"><div class="w">
+   <div class="sh"><h2 id="hTeach">Teaching &amp; service</h2><p class="sd" id="sd-teaching">Courses this semester, teaching posts, institutional service and methods.</p></div>
+   <h3 class="colh" id="courseLbl"><i data-lucide="book-open"></i>Courses this semester · open a course for its content and materials</h3>
    <div class="courses" id="courseList"></div>
-   <div class="cols">
-    <div><p class="label">Teaching appointments</p><ul class="plain" id="teachList"></ul></div>
-    <div><p class="label">Institutional service</p><ul class="plain" id="svcList"></ul></div>
+   <div class="cols3">
+    <div class="tcol"><h3 class="colh"><i data-lucide="presentation"></i>Teaching appointments</h3><ul class="plain" id="teachList"></ul></div>
+    <div class="tcol"><h3 class="colh"><i data-lucide="landmark"></i>Institutional service</h3><ul class="plain" id="svcList"></ul></div>
+    <div class="tcol"><h3 class="colh"><i data-lucide="microscope"></i>Methods &amp; expertise</h3><dl class="skills" id="skillList"></dl></div>
    </div>
-   <p class="label">Methods &amp; expertise</p>
-   <dl class="skills" id="skillList"></dl>
-  </section>
+  </div></section>
 
   <!-- HONOURS -->
   <style>
-  .hon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .hc{padding:20px 22px;background:var(--alt);display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+  .hon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+  .hc{padding:24px 22px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--ox);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+  .hc:hover{transform:translateY(-3px);box-shadow:0 20px 40px -30px rgba(0,33,71,.55)}
+  :root[data-theme=dark] .hc{border-top-color:var(--acc)}
+  .hc>svg{width:30px;height:30px;padding:8px;box-sizing:content-box;border-radius:50%;background:color-mix(in srgb,var(--acc) 12%,transparent)}
   .hc svg{width:26px;height:26px;color:var(--acc)}
   .hc .when{font:600 12.5px var(--sans);color:var(--acc)}.hc h3{font-size:21px;font-weight:500;margin:4px 0}.hc p{font-size:14.5px;color:var(--body)}
   @media(max-width:700px){.hon{grid-template-columns:1fr}}
   </style>
-  <section id="honours" aria-labelledby="hHon">
-   <div class="sh"><h2 id="hHon">Honours &amp; awards</h2></div>
+  <section id="honours" class="alt" aria-labelledby="hHon"><div class="w">
+   <div class="sh"><h2 id="hHon">Honours &amp; awards</h2><p class="sd" id="sd-honours">Fellowships, scholarships and merit positions.</p></div>
    <div class="hon" id="achList"></div>
-   <p class="label">Conferences &amp; talks</p>
-   <ul class="tl" id="confList"></ul>
-  </section>
+   <h3 class="colh" style="margin-top:40px">Conferences &amp; talks</h3>
+   <ul class="tl conf" id="confList"></ul>
+  </div></section>
 
   <!-- CONTACT -->
   <style>
-  .cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
+  .cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+  #contact .prose p{text-align:left;hyphens:manual;font-size:17px}
+  .cbig{display:inline-flex;align-items:center;gap:10px;font:500 clamp(20px,2.2vw,26px) var(--disp);color:var(--ink);text-decoration:none;margin:6px 0 18px;border-bottom:2px solid var(--acc);padding-bottom:4px}
+  .cbig:hover{color:var(--acc)}
+  #cform{background:var(--alt);border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
   form{display:grid;gap:14px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   form label{display:grid;gap:6px;font-size:14px;font-weight:500}
@@ -421,10 +468,10 @@ section:last-child{border-bottom:0;margin-bottom:0}
   .result .acts{display:flex;flex-wrap:wrap;gap:8px}
   @media(max-width:760px){.cgrid{grid-template-columns:1fr}}@media(max-width:480px){.two{grid-template-columns:1fr}}
   </style>
-  <section id="contact" aria-labelledby="hCon">
+  <section id="contact" aria-labelledby="hCon"><div class="w">
    <div class="sh"><h2 id="hCon">Contact</h2></div>
    <div class="cgrid">
-    <div class="prose"><p id="conIntro">I welcome enquiries about research collaboration, graduate study and academic opportunities.</p><p>Email is the most reliable way to reach me: <a id="cEmail" href="mailto:sakib.ku16@gmail.com">sakib.ku16@gmail.com</a>.</p></div>
+    <div class="prose"><p id="conIntro">I welcome enquiries about research collaboration, graduate study and academic opportunities.</p><p>Email is the most reliable way to reach me:</p><a class="cbig" id="cEmail" href="mailto:sakib.ku16@gmail.com">sakib.ku16@gmail.com</a><ul class="cl" id="cProfiles"></ul></div>
     <form id="cform" novalidate>
      <div class="two">
       <label for="fName">Name<input id="fName" name="name" autocomplete="name" required maxlength="100"><span class="err" id="eName"></span></label>
@@ -437,15 +484,9 @@ section:last-child{border-bottom:0;margin-bottom:0}
      <div id="fResult" aria-live="polite"></div>
     </form>
    </div>
-  </section>
+  </div></section>
  </main>
 
- <!-- RIGHT RAIL -->
- <aside class="rail" aria-label="At a glance">
-  <div class="box"><h3>Contact</h3><ul class="cl" id="pContacts"></ul></div>
-  <div class="box"><h3>Profiles</h3><ul class="cl" id="pProfiles"></ul></div>
-  <div class="box" id="railCourses"><h3>Teaching this semester</h3><ul class="cl crs" id="railCrs"></ul></div>
- </aside>
 </div>
 
 <!-- ============ FOOTER ============ -->
@@ -512,7 +553,7 @@ if (RA.length) { $('#pAreas').innerHTML = `<b>Research areas:</b><span class="ra
 if (P.affiliation) $('#instLine').textContent = P.affiliation.replace(', ', ' · ');
 $('#lede').textContent = P.intro || '';
 if (P.kicker !== undefined) { $('#pKick').textContent = P.kicker; $('#pKick').hidden = !P.kicker; }
-$('#resIntro').textContent = P.researchIntro || ''; $('#resIntro').hidden = !P.researchIntro;
+if (P.researchIntro) $('#sd-research').textContent = P.researchIntro;
 if (P.contactIntro !== undefined) $('#conIntro').textContent = P.contactIntro;
 if (S.photo) $('#photo').src = S.photo; else $('#photo').hidden = true;
 document.querySelectorAll('.cvlink').forEach(a => { if (S.cvFile) a.href = S.cvFile; else a.hidden = true; });
@@ -534,6 +575,7 @@ $('#pContacts').innerHTML =
   (P.location ? `<li><i data-lucide="map-pin"></i><span>${esc(P.location)}</span></li>` : '') +
   (P.affiliation ? `<li><i data-lucide="building-2"></i><span>${esc(org(P.affiliation))}</span></li>` : '');
 $('#pProfiles').innerHTML = links.map(l => `<li><i data-lucide="${esc(l.icon || 'link')}"></i><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+$('#cProfiles').innerHTML = links.map(l => `<li><i data-lucide="${esc(l.icon || 'link')}"></i><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
 $('#fLinks').innerHTML = links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
 const sch = links.find(l => /scholar/i.test(l.label)); if (sch) $('#scholarLink').href = sch.url; else $('.legend').hidden = true;
 const courses = D.courses || [];
@@ -635,6 +677,8 @@ if (fIdx) { const p = fIdx.p;
      ${R.items.map(x => `<div class="bar${+x.value === mx ? ' top' : ''}"><span>${esc(x.name)}</span><i style="width:${Math.max(2, (+x.value / mx) * 100).toFixed(1)}%"></i><b>${esc(Number.isInteger(+x.value) ? x.value : (+x.value).toFixed(2))}${esc(R.unit || '')}</b></div>`).join('')}</div>` : ''}
    ${linksHtml(p, fIdx.i)}${ju ? `<a class="jl" href="${esc(ju)}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${esc(p.venue)} journal</a>` : ''}</div>`;
 } else $('#featPub').hidden = true;
+{ const pubd = pubs.filter(p => p.status === 'Published'), fa1 = pubd.filter(p => p.firstAuthor).length, prep = pubs.filter(p => p.status !== 'Published').length;
+  $('#sd-publications').textContent = [`${pubd.length} journal article${pubd.length === 1 ? '' : 's'}`, fa1 ? `${fa1} first-authored` : '', prep ? `${prep} in preparation` : ''].filter(Boolean).join(' · '); }
 const fill = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
 fill($('#py'), uniq(pubs.map(p => p.year)).sort((a, b) => b - a));
 fill($('#pa'), uniq(pubs.flatMap(p => p.areas || [])).sort());
