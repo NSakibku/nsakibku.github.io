@@ -150,7 +150,6 @@ collections:
             fields:
               - { label: Term (must match the tag exactly), name: term, widget: string }
               - { label: Short definition, name: definition, widget: text }
-              - { label: "Learn-more link (https://…)", name: url, widget: string, required: false }
           - label: Research interests
             name: interests
             widget: list

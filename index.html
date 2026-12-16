@@ -650,8 +650,7 @@ const termsHtml = tags => {
   return `<div class="kw terms">${tags.map((t, k) => { const g = GL[String(t).toLowerCase()];
       return g ? `<button type="button" class="term" aria-expanded="false" aria-controls="${id}-${k}">${esc(t)}</button>` : `<span>${esc(t)}</span>`; }).join('')}</div>
     ${tags.map((t, k) => { const g = GL[String(t).toLowerCase()]; if (!g) return '';
-      const u = /^https:\/\//.test(g.url || '') ? g.url : '';
-      return `<div class="def" id="${id}-${k}" hidden><b>${esc(t)}</b> ${esc(g.definition)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">Learn more&nbsp;↗</a>` : ''}</div>`; }).join('')}`;
+      return `<div class="def" id="${id}-${k}" hidden><b>${esc(t)}</b> ${esc(g.definition)}</div>`; }).join('')}`;
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('.term'); if (!b) return;
