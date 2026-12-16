@@ -1,13 +1,760 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Edit portfolio</title>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazmus Sakib</title>
+<meta name="claude:search" content="An academic faculty homepage for a physics lecturer and materials researcher, styled like an Oxford or Cambridge professor's profile. A deep blue masthead with portrait, name and research impact figures, a drawn illustration of nanoparticles on a carbon nanotube, a featured paper, a searchable publication list with citations, appointments, education, teaching, honours and a contact form. Also called an academic website, faculty profile or researcher homepage.">
+<meta name="description" content="Nazmus Sakib — Lecturer in Physics, Northern University of Business and Technology Khulna. Research on bismuth ferrite nanomaterials, MWCNT nanocomposites, photocatalysis and biomaterials.">
+<meta name="author" content="Nazmus Sakib">
+<meta name="theme-color" content="#002147">
+<link rel="canonical" href="https://nsakibku.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nazmus Sakib — Lecturer in Physics">
+<meta property="og:description" content="Materials physics research on bismuth ferrite nanomaterials, nanocomposites and biomaterials.">
+<meta property="og:image" content="https://nsakibku.github.io/og.jpg">
+<meta property="og:url" content="https://nsakibku.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<script>if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("admin/" + location.hash);</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Nazmus Sakib","jobTitle":"Lecturer in Physics",
+"worksFor":{"@type":"CollegeOrUniversity","name":"Northern University of Business and Technology Khulna"},
+"alumniOf":{"@type":"CollegeOrUniversity","name":"Khulna University"},
+"address":{"@type":"PostalAddress","addressLocality":"Khulna","addressCountry":"BD"},
+"email":"mailto:sakib.ku16@gmail.com","image":"https://nsakibku.github.io/photo.jpg","url":"https://nsakibku.github.io/",
+"knowsAbout":["Bismuth ferrite","Nanocomposites","Multiwalled carbon nanotubes","Photocatalysis","Biomaterials","Condensed matter physics"],
+"sameAs":["https://scholar.google.com/citations?user=9tuXDS8AAAAJ","https://www.researchgate.net/profile/Nazmus-Sakib-18","https://orcid.org/0009-0005-0626-7237"]}
+</script>
+<style>
+:root{color-scheme:light dark;
+ --ox:#002147;--ox2:#0a2d5c;--sky:#7fd3ea;
+ --bg:light-dark(#ffffff,#08111f);--alt:light-dark(#f3f5f9,#0d1828);--ink:light-dark(#0f1c2e,#e7ecf3);--body:light-dark(#334155,#c3ccd8);--mute:light-dark(#64748b,#8f9cb0);
+ --line:light-dark(#e2e7ef,#1c2a40);--acc:light-dark(#0b6e8f,#7fd3ea);--link:light-dark(#0b4f8a,#9cc8f5);
+ --disp:"EB Garamond",Garamond,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.005em}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--acc)}
+p{margin:0}img{max-width:100%;display:block}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(20px,4vw)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:#fff;color:var(--ox);padding:10px 14px;border-radius:4px}.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:3px;font:500 15px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.pri{background:var(--ox);border-color:var(--ox);color:#fff}.btn.pri:hover{background:var(--ox2);color:#fff}
+svg.lucide{width:17px;height:17px;flex:none}
+.kicker{font:600 12.5px var(--sans);letter-spacing:.02em;color:var(--acc)}
+/* Justified body text: explanations, summaries and descriptions (not headings, labels or lists of names) */
+.hero .st,.prose p,#resIntro,.feat .tx>p:not(.kicker):not(.credit),.theme p:not(.kw),.fp .sum,.abs,.proj .sum,.proj dd,.course .cb>p,.hc p,.tl .o,.tl ul li,.gal figcaption,.foot p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ UTILITY BAR + MASTHEAD ============ -->
+<style>
+.util{background:#001833;color:#b9c6d8;font-size:13.5px}
+.util .w{display:flex;align-items:center;gap:8px 22px;min-height:40px;flex-wrap:wrap}
+.util .inst{margin-right:auto}
+.util a{color:#dbe5f1;text-decoration:none}.util a:hover{color:#fff;text-decoration:underline}
+.util nav{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:640px){.util nav{display:none}}
+.mast{position:relative;overflow:hidden;background:var(--ox);color:#fff;isolation:isolate}
+.mast .lat{position:absolute;right:-60px;top:-40px;width:min(760px,70vw);height:auto;z-index:-1;opacity:.55}
+.mast::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 420px at 80% 30%,rgba(127,211,234,.14),transparent 70%)}
+.hero{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,72px) clamp(36px,5vw,56px)}
+.hero .ph{width:240px;height:auto;align-self:center;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border:4px solid #fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);background:#dfe8f2}
+.hero .k{font:500 14px var(--sans);color:var(--sky);margin-bottom:10px}
+.hero h1{font-size:clamp(46px,6.4vw,76px);font-weight:500;line-height:1}
+.hero .t{font:500 19px/1.45 var(--sans);color:#fff;margin-top:14px}
+.hl{list-style:none;padding:0;margin:18px 0 0 -16px;display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;overflow:hidden;font:500 clamp(15px,1.6vw,18px)/1.35 var(--sans)}
+.hl li{color:#cfe0f5;margin-left:-1px;padding:0 15px 0 16px;border-left:1px solid rgba(127,211,234,.55)}
+.hl li:first-child{color:#fff;font-weight:600}
+.hl li:nth-child(n+3){color:var(--sky)}
+.hero .hl+.t{margin-top:10px}
+.hero .t{font-size:clamp(18px,1.9vw,21px);font-weight:600}
+.hero .t span{margin-top:4px;line-height:1.5}
+.ra{margin-top:16px;font:500 15.5px/1.5 var(--sans);color:#cfe0f5;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.ra b{font-weight:600;color:#b9c6d8}
+.ra .ras{display:flex;flex-wrap:wrap;overflow:hidden;flex:1 1 260px;row-gap:2px}
+.ra .ras span{color:var(--sky);margin-left:-22px;padding-right:22px;white-space:nowrap}
+.ra .ras span::before{content:"·";display:inline-block;width:22px;text-align:center;color:#8fa3bf}
+@media(max-width:560px){.hl{margin-left:-11px;row-gap:6px}.hl li{padding:0 10px 0 11px}}
+.hero .t span{display:block;color:#b9c6d8;font-weight:400;font-size:16px}
+.hero .st{font-family:var(--disp);font-style:italic;font-size:clamp(20px,2.2vw,24px);line-height:1.4;color:#dbe5f1;margin-top:20px;max-width:720px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .btn{background:#fff;border-color:#fff;color:var(--ox)}.hero .btn:hover{background:#e6eef7;color:var(--ox)}
+.hero .btn.gh{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}.hero .btn.gh:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.figs{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16)}
+.figs div{padding:18px 32px 20px 0;margin-right:32px;border-right:1px solid rgba(255,255,255,.16)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:500 40px/1 var(--disp);color:#fff}
+.figs span{font-size:13.5px;color:#b9c6d8}
+.figs a{color:#b9c6d8}.figs .src{align-self:center;border:0;font-size:12.5px;padding-right:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .ph{width:150px;align-self:start}.figs div{padding-right:20px;margin-right:20px}.figs b{font-size:32px}}
+</style>
+<div class="util"><div class="w"><span class="inst" id="instLine">Department of Computer Science and Engineering · Northern University of Business and Technology Khulna</span><nav aria-label="Profiles" id="utilLinks"></nav></div></div>
+<div class="mast">
+ <svg class="lat" viewBox="0 0 760 520" aria-hidden="true" fill="none">
+  <g stroke="#7fd3ea" stroke-opacity=".28" stroke-width="1">
+   <path d="M200 160 L380 80 L560 160 L380 240 Z M200 160 V360 L380 440 V240 M560 160 V360 L380 440"/>
+   <path d="M380 80 V280 M200 360 L380 280 L560 360" stroke-dasharray="4 6"/>
+   <path d="M290 120 L470 200 M470 120 L290 200 M200 260 L380 340 L560 260 M290 400 V200 M470 400 V200" stroke-opacity=".16"/>
+   <path d="M560 160 L700 100 M560 360 L700 300 M700 100 V300" stroke-opacity=".14"/>
+  </g>
+  <g fill="#7fd3ea"><circle cx="380" cy="80" r="7" fill-opacity=".55"/><circle cx="200" cy="160" r="7" fill-opacity=".45"/><circle cx="560" cy="160" r="7" fill-opacity=".5"/><circle cx="380" cy="240" r="9" fill-opacity=".7"/><circle cx="200" cy="360" r="6" fill-opacity=".35"/><circle cx="560" cy="360" r="6" fill-opacity=".35"/><circle cx="380" cy="440" r="7" fill-opacity=".4"/><circle cx="380" cy="280" r="5" fill-opacity=".25"/><circle cx="700" cy="100" r="5" fill-opacity=".25"/><circle cx="700" cy="300" r="5" fill-opacity=".2"/></g>
+  <g fill="#ffffff" fill-opacity=".5"><circle cx="290" cy="120" r="3.5"/><circle cx="470" cy="120" r="3.5"/><circle cx="290" cy="200" r="3.5"/><circle cx="470" cy="200" r="3.5"/><circle cx="290" cy="400" r="3"/><circle cx="470" cy="400" r="3"/><circle cx="380" cy="160" r="4"/></g>
+ </svg>
+ <div class="w">
+  <div class="hero">
+   <img class="ph" id="photo" src="photo.jpg" alt="Portrait of Nazmus Sakib" width="640" height="640" fetchpriority="high">
+   <div>
+    <p class="k" id="pKick" hidden></p>
+    <h1 id="pName">Nazmus Sakib</h1>
+    <ul class="hl" id="pHead" aria-label="Roles and research areas"></ul>
+    <p class="t" id="pPos">Lecturer in Physics<span id="pAff"></span></p>
+    <p class="ra" id="pAreas" hidden></p>
+    <p class="st" id="lede"></p>
+    <div class="acts">
+     <a class="btn cvlink" href="Nazmus-Sakib-CV.pdf" download><i data-lucide="file-text"></i>Curriculum vitae</a>
+     <a class="btn gh" href="#publications"><i data-lucide="book-open"></i>Publications</a>
+     <a class="btn gh" href="#contact"><i data-lucide="mail"></i>Contact</a>
+    </div>
+   </div>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</div>
+
+<!-- ============ SECTION NAV ============ -->
+<style>
+.snav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.snav .w{display:flex;align-items:center;gap:8px;height:58px}
+.snav .nm{font:600 19px var(--disp);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;opacity:0;transition:opacity .2s}
+.snav.stuck .nm{opacity:1}
+.links{display:flex;list-style:none;margin:0;padding:0}
+.links a{display:block;white-space:nowrap;padding:17px 10px 15px;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink)}.links a.on{color:var(--ink);border-bottom-color:var(--acc)}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#menuBtn{display:none}
+@media(max-width:1060px){.links{display:none}#menuBtn{display:grid}.snav .nm{opacity:1}
+ .links.open{display:flex;flex-direction:column;position:fixed;inset:58px 0 auto 0;background:var(--bg);padding:6px max(20px,4vw) 16px;border-bottom:1px solid var(--line);max-height:calc(100dvh - 58px);overflow:auto}
+ .links.open a{padding:12px 4px;font-size:16px;border:0}}
+</style>
+<nav class="snav" id="snav" aria-label="Sections">
+ <div class="w">
+  <a class="nm" href="#top">Nazmus Sakib</a>
+  <ul class="links" id="navLinks">
+   <li><a href="#about">Biography</a></li><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#projects">Projects</a></li><li><a href="#appointments">Appointments</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#honours">Honours</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch colour theme"><i data-lucide="moon"></i></button>
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i data-lucide="menu"></i></button>
+ </div>
+</nav>
+
+<!-- ============ BODY LAYOUT ============ -->
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(36px,5vw,72px);padding-block:56px 24px}
+section{padding-bottom:52px;margin-bottom:52px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0;margin-bottom:0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(32px,3.6vw,40px);font-weight:500}
+.prose p{color:var(--body);margin-bottom:14px;max-width:70ch}
+.label{font:600 13px var(--sans);color:var(--mute);margin:30px 0 10px}
+.rail{position:sticky;top:82px;align-self:start;display:grid;gap:18px}
+.box{border:1px solid var(--line);border-top:3px solid var(--ox);padding:18px 20px;background:var(--bg)}
+:root[data-theme=dark] .box{border-top-color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .box{border-top-color:var(--acc)}}
+.box h3{font:600 13px var(--sans);color:var(--mute);margin-bottom:10px}
+.cl{list-style:none;padding:0;margin:0;font-size:14.5px}
+.cl li{display:flex;align-items:center;gap:10px;min-height:38px;border-top:1px solid var(--line)}.cl li:first-child{border-top:0}
+.cl a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.cl a:hover{color:var(--acc);text-decoration:underline}
+.cl svg{color:var(--mute)}
+.copy{margin-left:auto;background:none;border:0;color:var(--mute);cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:3px}.copy:hover{color:var(--acc);background:var(--alt)}
+.crs li{display:block;padding:8px 0}.crs b{font-weight:600}.crs small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.rail{position:static;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+</style>
+<div class="w layout" id="top">
+ <main id="main">
+
+  <!-- BIOGRAPHY -->
+  <style>
+  .bio p:first-child::first-letter{font-family:var(--disp);float:left;font-size:64px;line-height:.85;padding:6px 10px 0 0;color:var(--ox)}
+  :root[data-theme=dark] .bio p:first-child::first-letter{color:var(--sky)}
+  .rec{list-style:none;padding:0;margin:0}
+  .rec li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);color:var(--body)}
+  .rec time{font:600 14px var(--sans);color:var(--acc)}
+  </style>
+  <section id="about" aria-labelledby="hAbout">
+   <div class="sh"><h2 id="hAbout">Biography</h2></div>
+   <div class="prose bio" id="bio"></div>
+   <p class="label">Recent</p>
+   <ul class="rec" id="news"></ul>
+  </section>
+
+  <!-- RESEARCH -->
+  <style>
+  .feat{background:var(--ox);color:#fff;margin-bottom:16px;overflow:hidden}
+  .feat figure{margin:0;background:#fff;padding:18px 18px 10px}
+  .feat figure img{width:100%;height:auto;margin:0 auto;max-width:640px}
+  .feat .tx{padding:26px 30px 28px}
+  .finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+  .finds div{padding:16px 18px 0 0}.finds div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+  .finds b{display:block;font:500 30px/1.1 var(--disp);color:var(--sky)}.finds span{font-size:13.5px;color:#c9d5e4;line-height:1.4;display:block;margin-top:4px}
+  .credit{font-size:12px;color:var(--mute);margin-top:6px}
+  .feat .credit{color:#8fa3bf;margin-top:16px}
+  .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:30px}
+  .gal figure{margin:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}
+  .gal figcaption{font-size:14px;color:var(--body);margin-top:8px;line-height:1.5}
+  @media(max-width:700px){.finds{grid-template-columns:1fr}.finds div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.18)}.finds div{padding:12px 0}}
+  .feat .kicker{color:var(--sky)}
+  .feat h3{font-size:26px;font-weight:500;margin:8px 0 10px}
+  .feat p{color:#c9d5e4;font-size:15.5px}
+  .feat .cap{font-size:12.5px;color:#8fa3bf;margin-top:12px}
+  .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .theme{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .theme:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+  .theme:last-child:nth-child(odd) .art{height:auto;flex:0 0 42%;min-height:150px}
+  .theme:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 22px 40px -26px rgba(0,33,71,.55)}
+  .theme .art{position:relative;height:118px;background:linear-gradient(135deg,#002147 0%,#0a2d5c 60%,#0e4a7a 100%);overflow:hidden}
+  .theme .art::after{content:"";position:absolute;inset:0;background:radial-gradient(260px 120px at 85% 10%,rgba(127,211,234,.22),transparent 70%)}
+  .theme .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .theme .num{position:absolute;left:16px;bottom:12px;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(127,211,234,.4);color:var(--sky)}
+  .theme .num svg{position:static;width:19px;height:19px}
+  .theme .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .theme h3{font-size:23px;font-weight:500;line-height:1.15}
+  .theme p{color:var(--body);font-size:15.5px}
+  .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .kw span{font:500 12.5px var(--sans);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
+  @media(max-width:600px){.themes{grid-template-columns:1fr}.theme:last-child:nth-child(odd){grid-column:auto;flex-direction:column}.theme:last-child:nth-child(odd) .art{height:118px;min-height:0;flex:none}}
+  @media(max-width:760px){.themes{grid-template-columns:1fr}}@media(max-width:520px){.gal{grid-template-columns:1fr}}
+  </style>
+  <section id="research" aria-labelledby="hRes">
+   <div class="sh"><h2 id="hRes">Research</h2></div>
+   <p class="prose" id="resIntro" style="margin-bottom:24px;color:var(--body)"></p>
+   <div class="feat" id="feat" hidden></div>
+   <div class="gal" id="gal"></div>
+   <div class="themes" id="themes"></div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <style>
+  .fp{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;padding:24px;background:var(--alt);margin-bottom:26px}
+  .fp .pic{margin:0}.fp .pic img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+  .fp .pic figcaption{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
+  .fp .jl{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);color:var(--link);text-decoration:none;margin-top:8px}.fp .jl:hover{text-decoration:underline}
+  .fp .sum{color:var(--body);font-size:15.5px;margin-top:12px}
+  .bars{margin-top:16px;display:grid;gap:7px}
+  .bars .bt{font:600 13px var(--sans);color:var(--mute)}
+  .bar{display:grid;grid-template-columns:170px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px}
+  .bar span{color:var(--body)}.bar i{display:block;height:12px;background:color-mix(in srgb,var(--acc) 35%,transparent)}
+  .bar.top i{background:var(--acc)}.bar b{font-weight:600;text-align:right}
+  @media(max-width:560px){.bar{grid-template-columns:1fr 46px}.bar i{grid-column:1/-1;order:3}}
+  .cover{text-decoration:none;aspect-ratio:3/4;background:linear-gradient(170deg,#0a2d5c,#001833);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 24px -12px rgba(0,0,0,.45)}
+  .cover:hover{outline:2px solid var(--acc);outline-offset:2px}.cover b{font:500 15px/1.15 var(--disp)}.cover span{font-size:11px;color:#9fb3cc}
+  .fp .t{font:500 23px/1.25 var(--disp);color:var(--ink);margin:6px 0 8px}
+  .fp .a,.pub .a{color:var(--mute);font-size:14.5px}.fp .a b,.pub .a b{color:var(--ink);font-weight:600}
+  .fp .v,.pub .v{font-size:14.5px;color:var(--body)}.fp em,.pub em{font-family:var(--disp);font-size:16.5px}
+  .tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}
+  input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;min-height:44px;padding:9px 12px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+  .count{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:10px 0 0}
+  .linkbtn{background:none;border:0;color:var(--link);font:500 14px var(--sans);cursor:pointer;padding:0}
+  .yearh{display:flex;align-items:center;gap:14px;font:500 24px var(--disp);color:var(--ink);margin:28px 0 2px}
+  .yearh::after{content:"";flex:1;height:1px;background:var(--line)}
+  .pub{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .pub:last-child{border-bottom:0}
+  .pub .n{font:500 13px var(--sans);color:var(--mute);padding-top:4px}
+  .pub .t{font:500 19.5px/1.35 var(--disp);color:var(--ink)}
+  .tl-a{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s}
+  .tl-a:hover,.tl-a:focus-visible{color:var(--link);background-size:100% 1px}
+  .tl-a::after{content:" ↗";font-family:var(--sans);font-size:.7em;color:var(--mute)}
+  .plinks{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px;font:500 13.5px var(--sans)}
+  .plinks a,.plinks button{display:inline-flex;align-items:center;gap:5px;color:var(--link);background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;text-decoration:none;min-height:32px}
+  .plinks a:hover,.plinks button:hover{color:var(--acc);text-decoration:underline}.plinks svg{width:14px;height:14px}
+  .tag{font:500 12px var(--sans);padding:2px 8px;border:1px solid var(--line);color:var(--mute);border-radius:2px}
+  .tag.fa{background:var(--ox);border-color:var(--ox);color:#fff}
+  .tag.st{color:var(--acc);border-color:currentColor}
+  .abs{margin-top:8px;color:var(--body);font-size:15px}
+  .empty{padding:24px 0;color:var(--mute)}
+  .legend{font-size:13.5px;color:var(--mute);margin-top:18px}
+  @media(max-width:760px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}.fp{grid-template-columns:1fr}.fp .pic{max-width:260px}}
+  </style>
+  <section id="publications" aria-labelledby="hPub">
+   <div class="sh"><h2 id="hPub">Publications</h2></div>
+   <div class="fp" id="featPub"></div>
+   <div class="tools" role="search">
+    <label><span class="sr">Search publications</span><input id="pq" type="search" placeholder="Search title, author or journal" autocomplete="off"></label>
+    <label><span class="sr">Year</span><select id="py"><option value="">All years</option></select></label>
+    <label><span class="sr">Research area</span><select id="pa"><option value="">All areas</option></select></label>
+    <label><span class="sr">Status</span><select id="ps"><option value="">All statuses</option></select></label>
+   </div>
+   <div class="count"><span id="pcount" aria-live="polite"></span><button class="linkbtn" id="preset" type="button" hidden>Clear filters</button></div>
+   <div id="pubList"></div>
+   <p class="legend">Full and current list on <a id="scholarLink" href="https://scholar.google.com/citations?user=9tuXDS8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  </section>
+
+  <!-- PROJECTS -->
+  <style>
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .filters button{min-height:38px;padding:0 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:500 14px var(--sans);cursor:pointer}
+  .filters button[aria-pressed=true]{color:#fff;background:var(--ox);border-color:var(--ox)}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .proj{border:1px solid var(--line);padding:20px 22px;background:var(--bg)}
+  .proj summary{list-style:none;cursor:pointer}.proj summary::-webkit-details-marker{display:none}
+  .proj .meta{font:500 12.5px var(--sans);color:var(--acc)}
+  .proj h3{font-size:22px;font-weight:500;margin:6px 0}
+  .proj .sum{color:var(--body);font-size:15px}
+  .proj .more{font:500 13.5px var(--sans);color:var(--link);display:inline-flex;align-items:center;gap:4px;margin-top:10px}
+  .proj[open] .more svg{rotate:90deg}.proj[open]{grid-column:1/-1}
+  .proj dl{margin:14px 0 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+  .proj dt{font:600 13px var(--sans);color:var(--mute);padding-top:2px}.proj dd{margin:0;color:var(--body)}
+  @media(max-width:700px){.pgrid{grid-template-columns:1fr}.proj dl{grid-template-columns:1fr;gap:2px}.proj dd{margin-bottom:8px}}
+  </style>
+  <section id="projects" aria-labelledby="hProj">
+   <div class="sh"><h2 id="hProj">Projects</h2></div>
+   <div class="filters" id="projFilters" role="group" aria-label="Filter projects"></div>
+   <div class="pgrid" id="projList"></div>
+  </section>
+
+  <!-- APPOINTMENTS + EDUCATION -->
+  <style>
+  .tl{list-style:none;padding:0;margin:0;position:relative}
+  .tl>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding:0 0 26px;position:relative}
+  .tl>li::before{content:"";position:absolute;left:150px;margin-left:13px;top:10px;bottom:-6px;width:1px;background:var(--line)}
+  .tl>li:last-child::before{display:none}
+  .tl>li::after{content:"";position:absolute;left:150px;margin-left:9px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--ox)}
+  :root[data-theme=dark] .tl>li::after{border-color:var(--acc)}
+  .tl .d{font:600 14px var(--sans);color:var(--mute);padding-top:2px;text-align:right}
+  .tl>li>div{padding-left:8px}
+  .tl h3{font-size:22px;font-weight:500}.tl .o{color:var(--body);font-size:15.5px}
+  .tl ul{margin:6px 0 0;padding-left:18px;color:var(--body);font-size:15px}
+  .tl .r{font:500 14px var(--sans);margin-top:6px;color:var(--ink)}.tl .r span{color:var(--acc)}
+  .cur{font:600 11.5px var(--sans);color:#fff;background:var(--ox);padding:2px 7px;margin-left:8px;vertical-align:middle}
+  .two-sec{display:grid;grid-template-columns:1fr;gap:0}
+  @media(max-width:600px){.tl>li{grid-template-columns:1fr;padding-left:22px}.tl>li::before,.tl>li::after{left:0}.tl .d{text-align:left}.tl>li>div{padding-left:0}}
+  </style>
+  <section id="appointments" aria-labelledby="hApp">
+   <div class="sh"><h2 id="hApp">Appointments</h2></div><ul class="tl" id="xpList"></ul>
+   <p class="label" id="education" style="scroll-margin-top:80px">Education</p><ul class="tl" id="eduList"></ul>
+  </section>
+
+  <!-- TEACHING -->
+  <style>
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 44px}
+  .plain{list-style:none;padding:0;margin:0}.plain li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--body)}.plain li:first-child{border-top:0}
+  .courses{display:grid;gap:12px;margin-bottom:6px}
+  .course{border:1px solid var(--line);border-left:3px solid var(--ox)}
+  :root[data-theme=dark] .course{border-left-color:var(--acc)}
+  .course summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 18px}
+  .course summary::-webkit-details-marker{display:none}
+  .course b{font:500 24px var(--disp)}.course .ct{font:500 16px var(--sans);margin-left:10px;color:var(--ink)}
+  .course .cm{grid-column:1;font-size:13px;color:var(--mute)}
+  .course .tg{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;gap:6px;font:500 13.5px var(--sans);color:var(--link)}
+  .course[open] .tg svg{rotate:90deg}
+  .course .cb{padding:4px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;border-top:1px solid var(--line)}
+  .course .cb>p{grid-column:1/-1;color:var(--body);font-size:15.5px;padding-top:12px}
+  .course h4{font:600 13px var(--sans);color:var(--mute);margin:14px 0 6px}
+  .course ol{margin:0;padding-left:20px;color:var(--body);font-size:15px}.course ol li{padding:2px 0}
+  .mats{list-style:none;padding:0;margin:0}
+  .mats li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .mats li:first-child{border-top:0}
+  .mats svg{color:var(--acc);margin-top:3px}.mats a{color:var(--ink);font-weight:500;text-decoration:none}.mats a:hover{color:var(--acc);text-decoration:underline}
+  .mats small{grid-column:2;color:var(--mute);font-size:12.5px}
+  .none{color:var(--mute);font-size:14.5px}
+  @media(max-width:700px){.course .cb{grid-template-columns:1fr}}
+  .skills{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 24px}
+  .skills dt,.skills dd{padding:10px 0;border-top:1px solid var(--line);margin:0}
+  .skills dt{font:600 13.5px var(--sans);color:var(--mute);padding-top:12px}.skills dd{font-size:15.5px;color:var(--body)}
+  .skills dt:first-of-type,.skills dd:first-of-type{border-top:0}
+  @media(max-width:700px){.cols{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.skills dd{border-top:0;padding-top:0}}
+  </style>
+  <section id="teaching" aria-labelledby="hTeach">
+   <div class="sh"><h2 id="hTeach">Teaching &amp; service</h2></div>
+   <p class="label" style="margin-top:0" id="courseLbl">Courses this semester · open a course for its content and materials</p>
+   <div class="courses" id="courseList"></div>
+   <div class="cols">
+    <div><p class="label">Teaching appointments</p><ul class="plain" id="teachList"></ul></div>
+    <div><p class="label">Institutional service</p><ul class="plain" id="svcList"></ul></div>
+   </div>
+   <p class="label">Methods &amp; expertise</p>
+   <dl class="skills" id="skillList"></dl>
+  </section>
+
+  <!-- HONOURS -->
+  <style>
+  .hon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .hc{padding:20px 22px;background:var(--alt);display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+  .hc svg{width:26px;height:26px;color:var(--acc)}
+  .hc .when{font:600 12.5px var(--sans);color:var(--acc)}.hc h3{font-size:21px;font-weight:500;margin:4px 0}.hc p{font-size:14.5px;color:var(--body)}
+  @media(max-width:700px){.hon{grid-template-columns:1fr}}
+  </style>
+  <section id="honours" aria-labelledby="hHon">
+   <div class="sh"><h2 id="hHon">Honours &amp; awards</h2></div>
+   <div class="hon" id="achList"></div>
+   <p class="label">Conferences &amp; talks</p>
+   <ul class="tl" id="confList"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <style>
+  .cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
+  form{display:grid;gap:14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form label{display:grid;gap:6px;font-size:14px;font-weight:500}
+  textarea{resize:vertical;min-height:140px}
+  .err{color:#dc2626;font-size:13px}[aria-invalid=true]{border-color:#dc2626}
+  .note{font-size:13.5px;color:var(--mute)}
+  .result{padding:14px;border:1px solid var(--line);background:var(--alt);font-size:15px;display:grid;gap:10px}
+  .result .acts{display:flex;flex-wrap:wrap;gap:8px}
+  @media(max-width:760px){.cgrid{grid-template-columns:1fr}}@media(max-width:480px){.two{grid-template-columns:1fr}}
+  </style>
+  <section id="contact" aria-labelledby="hCon">
+   <div class="sh"><h2 id="hCon">Contact</h2></div>
+   <div class="cgrid">
+    <div class="prose"><p id="conIntro">I welcome enquiries about research collaboration, graduate study and academic opportunities.</p><p>Email is the most reliable way to reach me: <a id="cEmail" href="mailto:sakib.ku16@gmail.com">sakib.ku16@gmail.com</a>.</p></div>
+    <form id="cform" novalidate>
+     <div class="two">
+      <label for="fName">Name<input id="fName" name="name" autocomplete="name" required maxlength="100"><span class="err" id="eName"></span></label>
+      <label for="fEmail">Your email<input id="fEmail" name="email" type="email" autocomplete="email" required maxlength="150"><span class="err" id="eEmail"></span></label>
+     </div>
+     <label for="fSubj">Subject<input id="fSubj" name="subject" required maxlength="150"><span class="err" id="eSubj"></span></label>
+     <label for="fMsg">Message<textarea id="fMsg" name="message" required maxlength="3000"></textarea><span class="err" id="eMsg"></span></label>
+     <p class="note">This form does not send anything by itself: it checks your message, then opens it in your own email app or lets you copy it.</p>
+     <div><button class="btn pri" type="submit"><i data-lucide="send"></i>Prepare email</button></div>
+     <div id="fResult" aria-live="polite"></div>
+    </form>
+   </div>
+  </section>
+ </main>
+
+ <!-- RIGHT RAIL -->
+ <aside class="rail" aria-label="At a glance">
+  <div class="box"><h3>Contact</h3><ul class="cl" id="pContacts"></ul></div>
+  <div class="box"><h3>Profiles</h3><ul class="cl" id="pProfiles"></ul></div>
+  <div class="box" id="railCourses"><h3>Teaching this semester</h3><ul class="cl crs" id="railCrs"></ul></div>
+ </aside>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:var(--ox);color:#b9c6d8;font-size:14px;margin-top:40px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:44px 28px}
+.foot b{display:block;font:500 26px var(--disp);color:#fff;margin-bottom:6px}
+.foot h3{font:600 13px var(--sans);color:#fff;margin-bottom:10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{color:#dbe5f1;text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
+.base{border-top:1px solid rgba(255,255,255,.14);padding-block:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+@media(max-width:700px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;background:var(--ox);color:#fff;border-color:var(--ox)}#toTop.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:3px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.show{opacity:1}
+</style>
+<footer>
+ <div class="w foot">
+  <div><b>Nazmus Sakib</b><p id="fPos">Lecturer in Physics, Department of Computer Science and Engineering, Northern University of Business and Technology Khulna, Bangladesh.</p></div>
+  <div><h3>On this page</h3><ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h3>Elsewhere</h3><ul id="fLinks"></ul></div>
+ </div>
+ <div class="w base"><span>© <span id="yr">2026</span> Nazmus Sakib</span><span><a href="Nazmus-Sakib-CV.pdf" class="cvlink" download>Download CV</a><a href="admin/" id="adminLink" hidden style="margin-left:18px">Owner login</a></span></div>
+</footer>
+<button class="iconbtn" id="toTop" type="button" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;text-align:center">Please enable JavaScript to see the full content.</p></noscript>
+
+<script src="icons.js"></script>
+<script>
+(async () => {
+let D;
+// Online, data.json is the live content (edited by the owner login).
+// Opened from a computer (file://), browsers block fetch, so fall back to data-offline.js, a copy made at packaging time.
+const loadOffline = () => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'data-offline.js'; sc.onload = () => window.PORTFOLIO_OFFLINE ? ok(window.PORTFOLIO_OFFLINE) : no(new Error('empty')); sc.onerror = no; document.head.appendChild(sc); });
+try { const r = await fetch('data.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); D = await r.json(); }
+catch (e1) { try { D = await loadOffline(); } catch (err) { document.getElementById('main').insertAdjacentHTML('afterbegin', '<p role="alert" style="color:#b91c1c;padding-bottom:24px">Sorry — the page content could not be loaded. Please refresh.</p>'); console.error(err); D = {}; } }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g, '<$1$2>');
+const strip = s => String(s ?? '').replace(/<[^>]+>/g, '');
+const icons = () => { try { window.lucide && lucide.createIcons(); } catch (e) {} };
+const P = D.person || {}, S = D.site || {}, links = D.links || [];
+const uniq = a => [...new Set(a)].filter(v => v != null && v !== '');
+const has = v => v !== null && v !== undefined && v !== '';
+const org = s => String(s || '').split(',').pop().trim();
+
+/* theme */
+const root = document.documentElement;
+try { const t = localStorage.getItem('ns-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const setThemeIcon = () => { const b = $('#themeBtn'); b.innerHTML = `<i data-lucide="${isDark() ? 'sun' : 'moon'}"></i>`; b.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); icons(); };
+$('#themeBtn').addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('ns-theme', t); } catch (e) {} setThemeIcon(); });
+
+/* masthead */
+if (P.name) $('#pName').textContent = P.name;
+$('#pPos').firstChild.textContent = P.designation || '';
+const HL = (P.headline || []).filter(Boolean);
+$('#pHead').innerHTML = HL.map(h => `<li>${esc(h)}</li>`).join('');
+if (!HL.length) $('#pHead').hidden = true; else $('#pPos').firstChild.textContent = ''; // headline replaces the plain title
+{ const parts = String(P.affiliation || '').split(/,\s*(?=[^,]*$)/); $('#pAff').innerHTML = parts.filter(Boolean).map(esc).join('<br>'); }
+const RA = (P.researchAreas || []).filter(Boolean);
+if (RA.length) { $('#pAreas').innerHTML = `<b>Research areas:</b><span class="ras">${RA.map(a => `<span>${esc(a)}</span>`).join('')}</span>`; $('#pAreas').hidden = false; }
+if (P.affiliation) $('#instLine').textContent = P.affiliation.replace(', ', ' · ');
+$('#lede').textContent = P.intro || '';
+if (P.kicker !== undefined) { $('#pKick').textContent = P.kicker; $('#pKick').hidden = !P.kicker; }
+$('#resIntro').textContent = P.researchIntro || ''; $('#resIntro').hidden = !P.researchIntro;
+if (P.contactIntro !== undefined) $('#conIntro').textContent = P.contactIntro;
+if (S.photo) $('#photo').src = S.photo; else $('#photo').hidden = true;
+document.querySelectorAll('.cvlink').forEach(a => { if (S.cvFile) a.href = S.cvFile; else a.hidden = true; });
+const pubs = D.publications || [];
+const M = D.metrics || {};
+const figs = [];
+if (has(M.citations)) figs.push([Number(M.citations).toLocaleString('en-US'), 'Citations']);
+if (has(M.publications)) figs.push([M.publications, 'Publications']);
+else figs.push([pubs.filter(p => p.status === 'Published').length, 'Publications']);
+const fa = pubs.filter(p => p.firstAuthor && p.status === 'Published').length; if (fa) figs.push([fa, 'First-author articles']);
+const srcLink = links.find(l => l.label.toLowerCase().includes(String(M.source || '').toLowerCase().split(' ')[0] || '~'));
+$('#figs').innerHTML = figs.map(f => `<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('') +
+  (has(M.citations) ? `<div class="src"><span>${srcLink ? `<a href="${esc(srcLink.url)}" target="_blank" rel="noopener">${esc(M.source)}</a>` : esc(M.source || '')}${M.asOf ? ', ' + esc(M.asOf) : ''}</span></div>` : '');
+$('#utilLinks').innerHTML = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('') + (S.cvFile ? `<a href="${esc(S.cvFile)}" class="cvlink" download>CV</a>` : '');
+
+/* rail */
+$('#pContacts').innerHTML =
+  (P.email ? `<li><i data-lucide="mail"></i><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button class="copy" id="copyEmail" type="button" aria-label="Copy email address"><i data-lucide="copy"></i></button></li>` : '') +
+  (P.location ? `<li><i data-lucide="map-pin"></i><span>${esc(P.location)}</span></li>` : '') +
+  (P.affiliation ? `<li><i data-lucide="building-2"></i><span>${esc(org(P.affiliation))}</span></li>` : '');
+$('#pProfiles').innerHTML = links.map(l => `<li><i data-lucide="${esc(l.icon || 'link')}"></i><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+$('#fLinks').innerHTML = links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+const sch = links.find(l => /scholar/i.test(l.label)); if (sch) $('#scholarLink').href = sch.url; else $('.legend').hidden = true;
+const courses = D.courses || [];
+$('#railCrs').innerHTML = courses.map((c, i) => `<li><a href="#teaching" data-open-course="${i}"><b>${esc(c.code)}</b>${c.title ? ' ' + esc(c.title) : ''}</a><small>${esc(c.place || '')}</small></li>`).join('');
+document.addEventListener('click', e => { const a = e.target.closest('[data-open-course]'); if (a) { const d = document.querySelectorAll('.course')[+a.dataset.openCourse]; if (d) d.open = true; } });
+if (!courses.length) $('#railCourses').hidden = true;
+$('#fPos').textContent = [P.designation, P.affiliation, P.location && P.location.split(',').pop().trim()].filter(Boolean).join(', ') + '.';
+
+/* biography + recent */
+$('#bio').innerHTML = (P.about || []).map(p => `<p>${esc(p)}</p>`).join('');
+const news = [
+  ...pubs.filter(p => p.status === 'Published' && p.year).map(p => ({ y: p.year, t: `Article published in <em>${esc(p.venue)}</em>${p.firstAuthor ? ' (first author)' : ''}.` })),
+  ...(D.conferences || []).map(c => ({ y: (String(c.when).match(/\d{4}/) || [''])[0], t: `Presented at the ${esc(c.title)}.` })),
+  ...(D.experience || []).filter(x => x.current).map(x => ({ y: (String(x.period).match(/\d{4}/) || [''])[0], t: `Appointed ${esc(x.role)}, ${esc(org(x.org))}.` }))
+].filter(n => n.y).sort((a, b) => b.y - a.y).slice(0, 5);
+$('#news').innerHTML = news.map(n => `<li><time>${esc(n.y)}</time><span>${n.t}</span></li>`).join('');
+if (!news.length) { $('#news').hidden = true; $('#news').previousElementSibling.hidden = true; }
+
+/* research feature (figures from published work, credited) */
+const safeImg = u => { u = String(u || '').trim(); return /^(\/?assets\/|https:\/\/)/.test(u) && !/^javascript:/i.test(u) ? u : ''; };
+const FT = D.feature;
+if (FT && (FT.title || FT.image)) {
+  $('#feat').innerHTML = `${safeImg(FT.image) ? `<figure><img src="${esc(safeImg(FT.image))}" alt="${esc(FT.imageAlt || FT.caption || '')}" loading="lazy" width="950" height="559"></figure>` : ''}
+   <div class="tx"><p class="kicker">${esc(FT.kicker || 'Featured research')}</p><h3>${esc(FT.title)}</h3><p>${esc(FT.text || '')}</p>
+   ${(FT.findings || []).length ? `<div class="finds">${FT.findings.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('')}</div>` : ''}
+   <p class="credit">${esc([FT.caption, FT.credit].filter(Boolean).join(' '))}</p></div>`;
+  $('#feat').hidden = false;
+}
+const gal = (FT && FT.gallery || []).filter(g => safeImg(g.image));
+$('#gal').innerHTML = gal.map(g => `<figure><img src="${esc(safeImg(g.image))}" alt="${esc(g.alt || g.caption || '')}" loading="lazy"><figcaption>${esc(g.caption || '')}</figcaption></figure>`).join('') +
+  (gal.length && FT.credit ? `<p class="credit" style="grid-column:1/-1;margin-top:-6px">${esc(FT.credit)}</p>` : '');
+if (!gal.length) $('#gal').hidden = true;
+/* research */
+// Decorative motifs drawn for each research theme (chosen from its title)
+const ART = {
+  crystal: `<g stroke="#7fd3ea" stroke-width="1.1" fill="none" stroke-opacity=".75"><path d="M150 22 L195 38 L195 84 L150 100 L105 84 L105 38 Z"/><path d="M150 22 V62 M105 38 L150 62 L195 38 M150 62 V100" stroke-opacity=".4"/><path d="M127 30 L172 46 M127 92 L172 76 M105 61 L195 61" stroke-opacity=".2" stroke-dasharray="3 4"/></g>
+    <g fill="#7fd3ea"><circle cx="150" cy="22" r="5"/><circle cx="195" cy="38" r="5" fill-opacity=".8"/><circle cx="105" cy="38" r="5" fill-opacity=".8"/><circle cx="150" cy="62" r="7"/><circle cx="105" cy="84" r="4" fill-opacity=".6"/><circle cx="195" cy="84" r="4" fill-opacity=".6"/><circle cx="150" cy="100" r="4" fill-opacity=".5"/></g>
+    <g fill="#ffffff" fill-opacity=".7"><circle cx="127" cy="30" r="2.5"/><circle cx="172" cy="46" r="2.5"/><circle cx="172" cy="76" r="2.5"/><circle cx="127" cy="92" r="2.5"/></g>
+    <g fill="#7fd3ea" fill-opacity=".25"><circle cx="232" cy="30" r="3"/><circle cx="250" cy="70" r="2.5"/><circle cx="70" cy="28" r="2"/></g>`,
+  loop: `<g stroke="#ffffff" stroke-opacity=".35" stroke-width="1"><path d="M90 60 H230 M160 12 V108"/></g>
+    <path d="M100 92 C130 92 140 86 150 60 C158 38 172 28 220 28" fill="none" stroke="#7fd3ea" stroke-width="2"/>
+    <path d="M100 92 C148 92 160 82 170 60 C178 40 192 28 220 28" fill="none" stroke="#7fd3ea" stroke-width="2" stroke-opacity=".55"/>
+    <g font-family="Inter,sans-serif" font-size="9" fill="#b9c6d8"><text x="222" y="72">H</text><text x="164" y="18">M</text></g>
+    <g fill="#7fd3ea"><circle cx="220" cy="28" r="3"/><circle cx="100" cy="92" r="3"/></g>`,
+  tube: `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6a9e"/><stop offset=".45" stop-color="#a9d4ef"/><stop offset="1" stop-color="#1b3a64"/></linearGradient><radialGradient id="pg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e6fbff"/><stop offset=".5" stop-color="#5cc6e4"/><stop offset="1" stop-color="#0d5f80"/></radialGradient></defs>
+    <path d="M80 44 H250 A12 22 0 0 1 250 88 H80 A12 22 0 0 1 80 44 Z" fill="url(#tg)" fill-opacity=".85"/>
+    <ellipse cx="80" cy="66" rx="12" ry="22" fill="#284a78"/><ellipse cx="80" cy="66" rx="6" ry="12" fill="#0a1f3c" stroke="#a9d4ef" stroke-opacity=".5"/>
+    <path d="M90 52 H248 M90 80 H248" stroke="#fff" stroke-opacity=".25" stroke-dasharray="5 5"/>
+    <g><circle cx="118" cy="42" r="8" fill="url(#pg)"/><circle cx="150" cy="40" r="6" fill="url(#pg)"/><circle cx="186" cy="43" r="9" fill="url(#pg)"/><circle cx="222" cy="41" r="7" fill="url(#pg)"/><circle cx="134" cy="90" r="7" fill="url(#pg)"/><circle cx="172" cy="92" r="8" fill="url(#pg)"/><circle cx="208" cy="90" r="6" fill="url(#pg)"/></g>`,
+  bio: `<g stroke="#7fd3ea" stroke-width="1.2" fill="none"><path d="M140 30 L160 18 L190 18 L210 30 L190 42 L160 42 Z" stroke-opacity=".85"/><path d="M140 30 V82 L160 94 H190 L210 82 V30 M160 42 V94 M190 42 V94" stroke-opacity=".5"/></g>
+    <path d="M140 30 L160 42 V94 L140 82 Z" fill="#7fd3ea" fill-opacity=".12"/><path d="M160 42 H190 V94 H160 Z" fill="#7fd3ea" fill-opacity=".2"/>
+    <g fill="#ffffff" fill-opacity=".85"><circle cx="232" cy="40" r="6"/><circle cx="248" cy="62" r="4.5"/><circle cx="226" cy="80" r="5"/><circle cx="112" cy="52" r="4"/><circle cx="100" cy="78" r="5.5"/></g>
+    <g fill="#7fd3ea" fill-opacity=".35"><circle cx="262" cy="34" r="3"/><circle cx="86" cy="36" r="3"/></g>`,
+  xrd: `<path d="M70 96 H260" stroke="#ffffff" stroke-opacity=".35"/>
+    <path d="M70 94 L96 93 L100 70 L104 93 L128 92 L132 40 L136 92 L150 91 L154 78 L158 91 L178 90 L182 22 L186 90 L204 89 L208 64 L212 89 L232 88 L236 74 L240 88 L260 88" fill="none" stroke="#7fd3ea" stroke-width="1.6" stroke-linejoin="round"/>
+    <g font-family="Inter,sans-serif" font-size="9" fill="#b9c6d8"><text x="244" y="108">2θ</text></g>
+    <g fill="#7fd3ea"><circle cx="182" cy="22" r="2.6"/><circle cx="132" cy="40" r="2.2"/></g>`
+};
+const pickArt = t => /bio|medic|hydroxy/i.test(t) ? 'bio' : /bismuth|ferrite material|sillenite/i.test(t) ? 'crystal' : /nanotube|mwcnt|composite/i.test(t) ? 'tube' : /character|condensed|xrd|diffraction/i.test(t) ? 'xrd' : /propert|magnet|optic|dielectric/i.test(t) ? 'loop' : 'crystal';
+$('#themes').innerHTML = (D.interests || []).map(r => `<article class="theme">
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 300 118" preserveAspectRatio="xMaxYMid slice">${ART[pickArt(r.title)] && pickArt(r.title) !== 'crystal' || /bismuth|sillenite/i.test(r.title) ? ART[pickArt(r.title)] : ART[pickArt([r.title, r.text, (r.tags || []).join(' ')].join(' '))]}</svg><span class="num"><i data-lucide="${esc(r.icon || 'atom')}"></i></span></div>
+  <div class="bd"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${(r.tags || []).length ? `<div class="kw">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></article>`).join('');
+
+/* publications */
+const authorsHtml = a => (a || []).map(n => /sakib/i.test(n) ? `<b>${esc(n)}</b>` : esc(n)).join(', ');
+const venueHtml = p => p.venue && p.venue !== 'Manuscript'
+  ? `<em>${esc(p.venue)}</em>${p.volume ? ` ${esc(p.volume)}` : ''}${p.pages ? `, ${esc(p.pages)}` : ''}${p.year ? ` (${esc(p.year)})` : ''}${p.publisher ? ` · ${esc(p.publisher)}` : ''}`
+  : 'Manuscript in preparation for submission';
+const cite = p => {
+  const au = (p.authors || []).filter(a => a !== 'et al.');
+  const fmt = n => { const parts = n.replace(/\./g, '. ').trim().split(/\s+/); const last = parts.pop(); return `${last}, ${parts.map(x => x[0] + '.').join(' ')}`; };
+  let s = au.map(fmt).join(', ') + ((p.authors || []).includes('et al.') ? ', et al.' : '');
+  s += ` (${p.year || 'in preparation'}). ${strip(p.title)}.`;
+  if (p.venue && p.venue !== 'Manuscript') s += ` ${p.venue}${p.volume ? `, ${p.volume}` : ''}${p.pages ? `, ${p.pages}` : ''}.`;
+  if (p.doi) s += ` https://doi.org/${p.doi}`;
+  return s.replace(/\s+/g, ' ');
+};
+const titleHtml = p => p.doi ? `<a class="tl-a" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" title="Open the article (doi:${esc(p.doi)})">${rich(p.title)}</a>` : rich(p.title);
+const linksHtml = (p, i) => `<div class="plinks">
+  <button type="button" data-cite="${i}"><i data-lucide="quote"></i>Cite</button>
+  ${p.abstract || p.summary ? `<button type="button" data-abs="${i}" aria-expanded="false"><i data-lucide="file-text"></i>${p.abstract ? 'Abstract' : 'Summary'}</button>` : ''}
+  ${p.firstAuthor ? '<span class="tag fa">First author</span>' : ''}${p.status !== 'Published' ? `<span class="tag st">${esc(p.status)}</span>` : ''}${p.type ? `<span class="tag">${esc(p.type)}</span>` : ''}${p.metric ? `<span class="tag">${esc(p.metric)}</span>` : ''}</div>`;
+// featured paper: most recent published first-author article
+const fIdx = pubs.map((p, i) => ({ p, i })).filter(({ p }) => p.firstAuthor && p.status === 'Published').sort((a, b) => (!!b.p.image - !!a.p.image) || (b.p.year - a.p.year))[0];
+if (fIdx) { const p = fIdx.p;
+  const ju = /^https:\/\//.test(p.journalUrl || '') ? p.journalUrl : '';
+  const R = p.results, mx = R && R.items ? Math.max(...R.items.map(x => +x.value || 0)) : 0;
+  $('#featPub').innerHTML = `${safeImg(p.image) ? `<figure class="pic"><img src="${esc(safeImg(p.image))}" alt="${esc(p.imageAlt || '')}" loading="lazy"><figcaption>${esc(p.credit || '')}</figcaption></figure>` : '<div></div>'}
+   <div><p class="kicker">Featured paper</p><p class="t">${titleHtml(p)}</p><p class="a">${authorsHtml(p.authors)}</p><p class="v">${venueHtml(p)}</p>
+   ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
+   ${R && (R.items || []).length ? `<div class="bars" role="img" aria-label="${esc(R.title)}: ${esc(R.items.map(x => x.name + ' ' + x.value + (R.unit || '')).join(', '))}"><span class="bt">${esc(R.title)}</span>
+     ${R.items.map(x => `<div class="bar${+x.value === mx ? ' top' : ''}"><span>${esc(x.name)}</span><i style="width:${Math.max(2, (+x.value / mx) * 100).toFixed(1)}%"></i><b>${esc(Number.isInteger(+x.value) ? x.value : (+x.value).toFixed(2))}${esc(R.unit || '')}</b></div>`).join('')}</div>` : ''}
+   ${linksHtml(p, fIdx.i)}${ju ? `<a class="jl" href="${esc(ju)}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${esc(p.venue)} journal</a>` : ''}</div>`;
+} else $('#featPub').hidden = true;
+const fill = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
+fill($('#py'), uniq(pubs.map(p => p.year)).sort((a, b) => b - a));
+fill($('#pa'), uniq(pubs.flatMap(p => p.areas || [])).sort());
+fill($('#ps'), uniq(pubs.map(p => p.status)));
+function renderPubs() {
+  const q = $('#pq').value.trim().toLowerCase(), y = $('#py').value, a = $('#pa').value, st = $('#ps').value;
+  const list = pubs.map((p, i) => ({ p, i })).filter(({ p }) =>
+    (!y || String(p.year) === y) && (!a || (p.areas || []).includes(a)) && (!st || p.status === st) &&
+    (!q || [strip(p.title), (p.authors || []).join(' '), p.venue, p.publisher, (p.areas || []).join(' '), p.doi].join(' ').toLowerCase().includes(q)))
+    .sort((m, n) => (n.p.year || 9999) - (m.p.year || 9999));
+  $('#pcount').textContent = `${list.length} of ${pubs.length} publication${pubs.length === 1 ? '' : 's'}`;
+  $('#preset').hidden = !(q || y || a || st);
+  let last = null, k = list.length;
+  $('#pubList').innerHTML = list.length ? list.map(({ p, i }) => {
+    const g = p.year || 'In preparation', head = g !== last ? `<h3 class="yearh">${esc(g)}</h3>` : ''; last = g;
+    return `${head}<article class="pub"><span class="n">${k--}</span><div>
+     <p class="t">${titleHtml(p)}</p><p class="a">${authorsHtml(p.authors)}</p><p class="v">${venueHtml(p)}</p>${linksHtml(p, i)}
+     ${p.abstract || p.summary ? `<p class="abs" id="abs${i}" hidden>${esc(p.abstract || p.summary)}</p>` : ''}</div></article>`;
+  }).join('') : `<p class="empty">No publications match these filters.</p>`;
+  icons();
+}
+['#pq', '#py', '#pa', '#ps'].forEach(s => $(s).addEventListener('input', renderPubs));
+$('#preset').addEventListener('click', () => { ['#pq', '#py', '#pa', '#ps'].forEach(s => $(s).value = ''); renderPubs(); $('#pq').focus(); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cite]'); if (c) return copyText(cite(pubs[+c.dataset.cite]), 'Citation copied');
+  const a = e.target.closest('[data-abs]'); if (a) { const el = $('#abs' + a.dataset.abs); if (el) { el.hidden = !el.hidden; a.setAttribute('aria-expanded', !el.hidden); } }
+});
+
+/* projects */
+const projs = D.projects || [];
+const cats = ['All', ...uniq(projs.map(p => p.category))];
+let cat = 'All';
+$('#projFilters').innerHTML = cats.length > 2 ? cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('') : '';
+function renderProjs() {
+  $('#projList').innerHTML = projs.filter(p => cat === 'All' || p.category === cat).map(p => `<details class="proj"><summary>
+   <span class="meta">${esc(p.category)}${p.period ? ' · ' + esc(p.period) : ''}</span><h3>${esc(p.title)}</h3><p class="sum">${esc(p.summary)}</p>
+   ${(p.details || []).length || p.image || p.github || p.demo ? `<span class="more">Details<i data-lucide="chevron-right"></i></span>` : ''}</summary>
+   ${(p.details || []).length ? `<dl>${p.details.map(d => `<dt>${esc(d.label ?? d[0])}</dt><dd>${esc(d.text ?? d[1])}</dd>`).join('')}</dl>` : ''}
+   ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" style="margin-top:14px">` : ''}
+   ${p.github || p.demo ? `<p class="plinks">${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Code</a>` : ''}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Demo</a>` : ''}</p>` : ''}</details>`).join('');
+  icons();
+}
+$('#projFilters').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat;
+  document.querySelectorAll('#projFilters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderProjs(); });
+
+/* appointments, education */
+$('#xpList').innerHTML = (D.experience || []).map(x => `<li><span class="d">${esc(x.period)}</span><div><h3>${esc(x.role)}${x.current ? '<span class="cur">Current</span>' : ''}</h3><p class="o">${esc(x.org)}</p>
+ ${(x.points || []).length ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></li>`).join('');
+$('#eduList').innerHTML = (D.education || []).map(e => `<li><span class="d">${esc(e.period)}</span><div><h3>${esc(e.degree)}</h3><p class="o">${esc(e.place)}</p>
+ ${e.result || e.note ? `<p class="r">${esc(e.result || '')}${e.note ? ` <span>· ${esc(e.note)}</span>` : ''}</p>` : ''}</div></li>`).join('');
+
+/* teaching */
+const safeUrl = u => { u = String(u || '').trim(); return /^https:\/\//i.test(u) || /^\/?assets\//.test(u) ? u : ''; };
+const matIcon = t => /slide/i.test(t) ? 'presentation' : /assign|question/i.test(t) ? 'file-text' : /lab/i.test(t) ? 'flask-conical' : /read|note/i.test(t) ? 'book-open' : 'download';
+const fmtDate = d => { if (!d) return ''; const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : String(d); };
+$('#courseList').innerHTML = courses.map(c => {
+  const topics = (c.topics || []).filter(Boolean), mats = (c.materials || []).filter(m => safeUrl(m.file) || safeUrl(m.link));
+  return `<details class="course"><summary><span><b>${esc(c.code)}</b>${c.title ? `<span class="ct">${esc(c.title)}</span>` : ''}</span>
+   <span class="cm">${esc([c.term, c.place].filter(Boolean).join(' · '))}</span>
+   <span class="tg">Course page<i data-lucide="chevron-right"></i></span></summary>
+   <div class="cb">${c.description ? `<p>${esc(c.description)}</p>` : ''}
+    <div><h4>Course content</h4>${topics.length ? `<ol>${topics.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p class="none">Course content will be posted soon.</p>'}</div>
+    <div><h4>Materials</h4>${mats.length ? `<ul class="mats">${mats.map(m => { const u = safeUrl(m.file) || safeUrl(m.link), ext = /^https/i.test(u) && !safeUrl(m.file);
+      return `<li><i data-lucide="${matIcon(m.type)}"></i><a href="${esc(u)}" ${ext ? 'target="_blank" rel="noopener"' : 'download'}>${esc(m.title)}</a><small>${esc([m.type, fmtDate(m.date)].filter(Boolean).join(' · '))}</small></li>`; }).join('')}</ul>` : '<p class="none">No materials uploaded yet.</p>'}</div>
+   </div></details>`; }).join('');
+if (!courses.length) { $('#courseList').hidden = true; $('#courseLbl').hidden = true; }
+$('#teachList').innerHTML = (D.experience || []).filter(x => /lecturer/i.test(x.role)).map(x => `<li>${esc(x.role)}, ${esc(org(x.org))} (${esc(x.period)})</li>`).join('');
+$('#svcList').innerHTML = (D.service || []).map(s => `<li>${esc(s)}</li>`).join('');
+$('#skillList').innerHTML = (D.skills || []).map(s => `<dt>${esc(s.group)}</dt><dd>${(s.items || []).map(esc).join(', ')}</dd>`).join('');
+
+/* honours, conferences */
+$('#achList').innerHTML = (D.achievements || []).map(a => `<div class="hc"><i data-lucide="${esc(a.icon || 'award')}"></i><div><span class="when">${esc(a.when || '')}</span><h3>${esc(a.title)}</h3><p>${esc(a.by)}</p>
+ ${a.image ? `<img src="${esc(a.image)}" alt="Certificate: ${esc(a.title)}" loading="lazy" style="max-width:280px;margin-top:10px">` : ''}${a.url ? `<p class="plinks"><a href="${esc(a.url)}" target="_blank" rel="noopener">Verify</a></p>` : ''}</div></div>`).join('');
+const confs = D.conferences || [];
+$('#confList').innerHTML = confs.map(c => `<li><span class="d">${esc(c.when)}</span><div><h3>${esc(c.title)}</h3><p class="o">${esc(c.by)}${c.note ? '. ' + esc(c.note) + '.' : ''}</p></div></li>`).join('');
+if (!confs.length) { $('#confList').hidden = true; $('#confList').previousElementSibling.hidden = true; }
+
+/* contact */
+if (P.email) { $('#cEmail').href = 'mailto:' + P.email; $('#cEmail').textContent = P.email; }
+$('#yr').textContent = new Date().getFullYear();
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+async function copyText(txt, ok) {
+  try { await navigator.clipboard.writeText(txt); toast(ok); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (_) {} ta.remove(); toast(done ? ok : 'Copy was blocked — please copy manually'); }
+}
+$('#copyEmail')?.addEventListener('click', () => copyText(P.email, 'Email address copied'));
+const F = { name: $('#fName'), email: $('#fEmail'), subj: $('#fSubj'), msg: $('#fMsg') };
+const E = { name: $('#eName'), email: $('#eEmail'), subj: $('#eSubj'), msg: $('#eMsg') };
+const rules = { name: v => v.length < 2 ? 'Please enter your name.' : '', email: v => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid email address.' : '',
+  subj: v => v.length < 3 ? 'Please add a short subject.' : '', msg: v => v.length < 10 ? 'Your message should be at least 10 characters.' : '' };
+const check = k => { const m = rules[k](F[k].value.trim()); E[k].textContent = m; F[k].setAttribute('aria-invalid', !!m); F[k].setAttribute('aria-describedby', E[k].id); return !m; };
+Object.keys(F).forEach(k => F[k].addEventListener('blur', () => F[k].value && check(k)));
+$('#cform').addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = Object.keys(F).filter(k => !check(k)); if (bad.length) { F[bad[0]].focus(); $('#fResult').innerHTML = ''; return; }
+  const body = `${F.msg.value.trim()}\n\n— ${F.name.value.trim()} (${F.email.value.trim()})`;
+  const href = `mailto:${encodeURIComponent(P.email)}?subject=${encodeURIComponent(F.subj.value.trim())}&body=${encodeURIComponent(body)}`;
+  $('#fResult').innerHTML = `<div class="result"><span>Your message is ready. Nothing has been sent yet: open it in your email app to send it, or copy it and email <b>${esc(P.email)}</b>.</span>
+   <div class="acts"><a class="btn pri" href="${esc(href)}"><i data-lucide="mail"></i>Open in email app</a><button class="btn" type="button" id="copyMsg"><i data-lucide="copy"></i>Copy message</button></div></div>`;
+  icons(); $('#copyMsg').addEventListener('click', () => copyText(`To: ${P.email}\nSubject: ${F.subj.value.trim()}\n\n${body}`, 'Message copied'));
+});
+
+/* CV download inside the claude.ai viewer */
+document.querySelectorAll('.cvlink').forEach(a => a.addEventListener('click', async ev => {
+  if (!window.claude || !window.claude.use) return;
+  ev.preventDefault();
+  try { const dl = await window.claude.use('downloads'); const blob = await (await fetch(a.getAttribute('href'))).blob();
+    if (dl) { await dl.save({ filename: S.cvFile || 'CV.pdf', data: blob }); return; } location.href = URL.createObjectURL(blob);
+  } catch (err) { toast('Download was blocked — please try again'); }
+}));
+
+/* navigation */
+const menuBtn = $('#menuBtn'), nav = $('#navLinks');
+const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); menuBtn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`; icons(); };
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+const navA = [...nav.querySelectorAll('a')];
+const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => { const on = a.hash === '#' + en.target.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+const toTop = $('#toTop'), snav = $('#snav');
+const onScroll = () => { toTop.classList.toggle('show', scrollY > 700); snav.classList.toggle('stuck', snav.getBoundingClientRect().top <= 0 && scrollY > 200); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+toTop.addEventListener('click', () => { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('.snav .nm').focus(); });
+
+renderPubs(); renderProjs(); setThemeIcon(); icons();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', setThemeIcon);
+// The owner login needs Netlify Identity, so it is not offered on GitHub Pages.
+if (!/github\.io$/i.test(location.hostname)) fetch('admin/config.yml', { method: 'HEAD' }).then(r => { if (r.ok) $('#adminLink').hidden = false; }).catch(() => {});
+})();
+</script>
 </body>
 </html>
