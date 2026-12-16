@@ -142,6 +142,15 @@ collections:
                   - { label: Image, name: image, widget: image }
                   - { label: Description (for screen readers), name: alt, widget: string, required: false }
                   - { label: Caption, name: caption, widget: string, required: false }
+          - label: "Key term definitions (shown under matching tags in the research cards)"
+            name: glossary
+            widget: list
+            required: false
+            summary: "{{fields.term}}"
+            fields:
+              - { label: Term (must match the tag exactly), name: term, widget: string }
+              - { label: Short definition, name: definition, widget: text }
+              - { label: "Learn-more link (https://…)", name: url, widget: string, required: false }
           - label: Research interests
             name: interests
             widget: list

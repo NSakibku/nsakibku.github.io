@@ -565,5 +565,86 @@
         "caption": "Lattice fringes of the ferrite nanoparticles, d = 0.303 nm. Illustration based on the HRTEM observations in the same paper."
       }
     ]
-  }
+  },
+  "glossary": [
+    {
+      "term": "Sillenite",
+      "definition": "A cubic, bismuth-rich crystal structure (the Bi₁₂MO₂₀ family, which includes Bi₂₅FeO₄₀). Its open lattice lets other metal ions be swapped in to tune its properties.",
+      "url": "https://en.wikipedia.org/wiki/Sillenite"
+    },
+    {
+      "term": "Ni substitution",
+      "definition": "Replacing some iron (Fe) atoms in the crystal with nickel (Ni). Small changes like this alter the structure, magnetism and how the material absorbs light."
+    },
+    {
+      "term": "Ferrites",
+      "definition": "Ceramic compounds based on iron oxide. Many are magnetic and are used in electronics, sensors, catalysis and medicine.",
+      "url": "https://en.wikipedia.org/wiki/Ferrite_(magnet)"
+    },
+    {
+      "term": "Band gap",
+      "definition": "The energy an electron needs to jump from the filled (valence) band to the empty (conduction) band. It decides which colours of light a material can absorb: a smaller gap means it can use more of visible sunlight.",
+      "url": "https://en.wikipedia.org/wiki/Band_gap"
+    },
+    {
+      "term": "Magnetism",
+      "definition": "How a material responds to a magnetic field, arising from the spins of its electrons. It is measured as magnetization versus applied field (a hysteresis loop).",
+      "url": "https://en.wikipedia.org/wiki/Magnetism"
+    },
+    {
+      "term": "Dielectrics",
+      "definition": "Insulating materials that become electrically polarised in an electric field and can store energy. They are described by their dielectric constant and loss, and how these change with frequency.",
+      "url": "https://en.wikipedia.org/wiki/Dielectric"
+    },
+    {
+      "term": "MWCNTs",
+      "definition": "Multiwalled carbon nanotubes: several rolled-up sheets of graphene nested inside each other. They conduct electricity well and have a very large surface area.",
+      "url": "https://en.wikipedia.org/wiki/Carbon_nanotube"
+    },
+    {
+      "term": "Hydrothermal",
+      "definition": "A way of growing crystals from a water-based solution sealed in a vessel and heated above 100 °C, so that the pressure rises. It gives fine, well-crystallised nanoparticles.",
+      "url": "https://en.wikipedia.org/wiki/Hydrothermal_synthesis"
+    },
+    {
+      "term": "Photocatalysis",
+      "definition": "Using a light-activated material to speed up a chemical reaction without being used up, for example breaking down dye pollutants in water under sunlight.",
+      "url": "https://en.wikipedia.org/wiki/Photocatalysis"
+    },
+    {
+      "term": "Hydroxyapatite",
+      "definition": "The calcium phosphate mineral that makes up bone and teeth, Ca₁₀(PO₄)₆(OH)₂. It is widely used in implants and bone grafts because the body accepts it.",
+      "url": "https://en.wikipedia.org/wiki/Hydroxyapatite"
+    },
+    {
+      "term": "YSZ",
+      "definition": "Yttria-stabilised zirconia: zirconium oxide with a small amount of yttrium oxide added, making a very strong, tough and biocompatible ceramic.",
+      "url": "https://en.wikipedia.org/wiki/Yttria-stabilized_zirconia"
+    },
+    {
+      "term": "Biomaterials",
+      "definition": "Materials designed to work safely in contact with the human body, such as implants, bone substitutes and coatings.",
+      "url": "https://en.wikipedia.org/wiki/Biomaterial"
+    },
+    {
+      "term": "XRD",
+      "definition": "X-ray diffraction. X-rays scattered by the crystal planes produce a pattern of peaks that identifies the crystal phase and gives lattice spacing and crystallite size.",
+      "url": "https://en.wikipedia.org/wiki/X-ray_crystallography"
+    },
+    {
+      "term": "FTIR",
+      "definition": "Fourier-transform infrared spectroscopy. Chemical bonds absorb infrared light at characteristic frequencies, so the spectrum shows which bonds are present.",
+      "url": "https://en.wikipedia.org/wiki/Fourier-transform_infrared_spectroscopy"
+    },
+    {
+      "term": "FESEM / TEM",
+      "definition": "Electron microscopy. FESEM images the surface shape of particles; TEM sends electrons through the sample and can resolve rows of atoms (lattice fringes).",
+      "url": "https://en.wikipedia.org/wiki/Transmission_electron_microscopy"
+    },
+    {
+      "term": "Raman",
+      "definition": "Raman spectroscopy. Laser light scattered by vibrating atoms shifts slightly in energy, giving a fingerprint of the structure, bonding and defects.",
+      "url": "https://en.wikipedia.org/wiki/Raman_spectroscopy"
+    }
+  ]
 }
