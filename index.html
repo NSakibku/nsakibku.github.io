@@ -123,8 +123,9 @@ svg.lucide{width:17px;height:17px;flex:none}
     <p class="ra" id="pAreas" hidden></p>
     <p class="st" id="lede"></p>
     <div class="acts">
-     <a class="btn gh" href="#publications"><i data-lucide="book-open"></i>Publications</a>
-     <a class="btn gh" href="#contact"><i data-lucide="mail"></i>Contact</a>
+     <a class="btn cvlink" id="heroCv" href="Nazmus-Sakib-CV.pdf" download hidden><i data-lucide="file-text"></i><span data-lbl="cvButton">Curriculum vitae</span></a>
+     <a class="btn gh" href="#publications" id="heroPub"><i data-lucide="book-open"></i><span data-lbl="pubButton">Publications</span></a>
+     <a class="btn gh" href="#contact" id="heroCon"><i data-lucide="mail"></i><span data-lbl="contactButton">Contact</span></a>
     </div>
    </div>
   </div>
@@ -160,6 +161,7 @@ svg.lucide{width:17px;height:17px;flex:none}
 
 <!-- ============ BODY LAYOUT ============ -->
 <style>
+[hidden]{display:none!important}
 main>section{padding-block:clamp(56px,7vw,92px);scroll-margin-top:58px}
 main>section.alt{background:var(--alt)}
 .sh{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -199,13 +201,13 @@ main>section.alt{background:var(--alt)}
    <div>
     <div class="sh"><h2 id="hAbout">Biography</h2></div>
     <div class="prose bio" id="bio"></div>
-    <p class="label">Recent</p>
+    <p class="label" data-lbl="recent">Recent</p>
     <ul class="rec" id="news"></ul>
    </div>
    <aside class="rail" aria-label="At a glance">
-  <div class="box"><h3>Contact</h3><ul class="cl" id="pContacts"></ul></div>
-  <div class="box"><h3>Profiles</h3><ul class="cl" id="pProfiles"></ul></div>
-  <div class="box" id="railCourses"><h3>Teaching this semester</h3><ul class="cl crs" id="railCrs"></ul></div>
+  <div class="box"><h3 data-lbl="contactBox">Contact</h3><ul class="cl" id="pContacts"></ul></div>
+  <div class="box"><h3 data-lbl="profilesBox">Profiles</h3><ul class="cl" id="pProfiles"></ul></div>
+  <div class="box" id="railCourses"><h3 data-lbl="semesterBox">Teaching this semester</h3><ul class="cl crs" id="railCrs"></ul></div>
  </aside>
   </div></section>
 
@@ -422,8 +424,8 @@ main>section.alt{background:var(--alt)}
   <section id="appointments" class="alt" aria-labelledby="hApp"><div class="w">
    <div class="sh"><h2 id="hApp">Appointments &amp; education</h2><p class="sd" id="sd-appointments">Academic posts, research positions and degrees.</p></div>
    <div class="ae">
-    <div class="aecol"><h3 class="colh"><i data-lucide="briefcase"></i>Appointments</h3><ul class="tl" id="xpList"></ul></div>
-    <div class="aecol" id="education" style="scroll-margin-top:80px"><h3 class="colh"><i data-lucide="graduation-cap"></i>Education</h3><ul class="tl" id="eduList"></ul></div>
+    <div class="aecol"><h3 class="colh"><i data-lucide="briefcase"></i><span data-lbl="appointmentsCol">Appointments</span></h3><ul class="tl" id="xpList"></ul></div>
+    <div class="aecol" id="education" style="scroll-margin-top:80px"><h3 class="colh"><i data-lucide="graduation-cap"></i><span data-lbl="educationCol">Education</span></h3><ul class="tl" id="eduList"></ul></div>
    </div>
   </div></section>
 
@@ -466,12 +468,12 @@ main>section.alt{background:var(--alt)}
   </style>
   <section id="teaching" aria-labelledby="hTeach"><div class="w">
    <div class="sh"><h2 id="hTeach">Teaching &amp; service</h2><p class="sd" id="sd-teaching">Courses this semester, teaching posts, institutional service and methods.</p></div>
-   <h3 class="colh" id="courseLbl"><i data-lucide="book-open"></i>Courses this semester · open a course for its content and materials</h3>
+   <h3 class="colh" id="courseLbl"><i data-lucide="book-open"></i><span data-lbl="coursesLabel">Courses this semester · open a course for its content and materials</span></h3>
    <div class="courses" id="courseList"></div>
    <div class="cols3">
-    <div class="tcol"><h3 class="colh"><i data-lucide="presentation"></i>Teaching appointments</h3><ul class="plain" id="teachList"></ul></div>
-    <div class="tcol"><h3 class="colh"><i data-lucide="landmark"></i>Institutional service</h3><ul class="plain" id="svcList"></ul></div>
-    <div class="tcol"><h3 class="colh"><i data-lucide="microscope"></i>Methods &amp; expertise</h3><dl class="skills" id="skillList"></dl></div>
+    <div class="tcol"><h3 class="colh"><i data-lucide="presentation"></i><span data-lbl="teachingCol">Teaching appointments</span></h3><ul class="plain" id="teachList"></ul></div>
+    <div class="tcol"><h3 class="colh"><i data-lucide="landmark"></i><span data-lbl="serviceCol">Institutional service</span></h3><ul class="plain" id="svcList"></ul></div>
+    <div class="tcol"><h3 class="colh"><i data-lucide="microscope"></i><span data-lbl="methodsCol">Methods &amp; expertise</span></h3><dl class="skills" id="skillList"></dl></div>
    </div>
   </div></section>
 
@@ -489,7 +491,7 @@ main>section.alt{background:var(--alt)}
   <section id="honours" class="alt" aria-labelledby="hHon"><div class="w">
    <div class="sh"><h2 id="hHon">Honours &amp; awards</h2><p class="sd" id="sd-honours">Fellowships, scholarships and merit positions.</p></div>
    <div class="hon" id="achList"></div>
-   <h3 class="colh" style="margin-top:40px">Conferences &amp; talks</h3>
+   <h3 class="colh" style="margin-top:40px" data-lbl="conferences">Conferences &amp; talks</h3>
    <ul class="tl conf" id="confList"></ul>
   </div></section>
 
@@ -547,10 +549,10 @@ footer{background:var(--ox);color:#b9c6d8;font-size:14px;margin-top:40px}
 <footer>
  <div class="w foot">
   <div><b>Nazmus Sakib</b><p id="fPos">Lecturer in Physics, Department of Computer Science and Engineering, Northern University of Business and Technology Khulna, Bangladesh.</p></div>
-  <div><h3>On this page</h3><ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#contact">Contact</a></li></ul></div>
-  <div><h3>Elsewhere</h3><ul id="fLinks"></ul></div>
+  <div><h3 data-lbl="footerPage">On this page</h3><ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h3 data-lbl="footerLinks">Elsewhere</h3><ul id="fLinks"></ul></div>
  </div>
- <div class="w base"><span>© <span id="yr">2026</span> Nazmus Sakib</span><span><a href="Nazmus-Sakib-CV.pdf" class="cvlink" download>Download CV</a><a href="admin/" id="adminLink" hidden style="margin-left:18px">Owner login</a></span></div>
+ <div class="w base"><span>© <span id="yr">2026</span> Nazmus Sakib</span><span><a href="Nazmus-Sakib-CV.pdf" class="cvlink" id="footCv" download data-lbl="footerCv">Download CV</a><a href="admin/" id="adminLink" hidden style="margin-left:18px">Owner login</a></span></div>
 </footer>
 <button class="iconbtn" id="toTop" type="button" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -767,7 +769,7 @@ const mdBlocks = src => String(src).trim().split(/\n\s*\n/).map(b => { b = b.tri
   const eq = b.match(/^\*\*([^\n]+)\*\*$/); if (eq && !/:\*\*/.test(b)) return `<p class="eq">${mdInline(eq[1]).replace(/\*\*/g, '')}</p>`;
   return `<p>${mdInline(b)}</p>`; }).join('');
 const mdArticle = src => { const secs = String(src).split(/^##\s+/m).filter(s => s.trim());
-  return `<details class="art-full"><summary>Read the full explanation <span>(${secs.length} sections)</span></summary>${secs.map(s => { const i = s.indexOf('\n');
+  return `<details class="art-full"><summary>${esc((D.labels || {}).readFull || 'Read the full explanation')} <span>(${secs.length} sections)</span></summary>${secs.map(s => { const i = s.indexOf('\n');
     return `<details class="asec"><summary>${mdInline(i < 0 ? s : s.slice(0, i))}</summary><div class="abody">${mdBlocks(i < 0 ? '' : s.slice(i))}</div></details>`; }).join('')}</details>`; };
 /* theme */
 const root = document.documentElement;
@@ -795,7 +797,17 @@ if (P.kicker !== undefined) { $('#pKick').textContent = P.kicker; $('#pKick').hi
 if (P.researchIntro) $('#sd-research').textContent = P.researchIntro;
 if (P.contactIntro !== undefined) $('#conIntro').textContent = P.contactIntro;
 if (S.photo) $('#photo').src = S.photo; else $('#photo').hidden = true;
-document.querySelectorAll('.cvlink').forEach(a => { if (S.cvFile) a.href = S.cvFile; else a.hidden = true; });
+document.querySelectorAll('.cvlink').forEach(a => { if (S.cvFile) a.href = S.cvFile; a.hidden = !S.cvFile || (a.id === 'heroCv' && !S.showCvButton) || (a.id === 'footCv' && S.showCvFooter === false); });
+/* editable section titles, descriptions, nav labels and small labels (data.json: sections, labels) */
+const LB = D.labels || {};
+document.querySelectorAll('[data-lbl]').forEach(el => { const v = LB[el.dataset.lbl]; if (v) el.textContent = v; });
+Object.entries(D.sections || {}).forEach(([k, s]) => { const sec = document.getElementById(k); if (!sec || !s) return;
+  const nav = document.querySelectorAll(`a[href="#${k}"]`);
+  if (s.show === false) { sec.hidden = true; nav.forEach(a => { const li = a.closest('li'); (li || a).hidden = true; }); return; }
+  const h2 = sec.querySelector('.sh h2'); if (h2 && s.title) h2.textContent = s.title;
+  if (s.nav) document.querySelectorAll(`#navLinks a[href="#${k}"]`).forEach(a => a.textContent = s.nav);
+  if (s.intro && k !== 'publications') { let sd = sec.querySelector('.sh .sd'); if (!sd && h2) { sd = document.createElement('p'); sd.className = 'sd'; h2.after(sd); } if (sd) sd.textContent = s.intro; }
+});
 const pubs = D.publications || [];
 const M = D.metrics || {};
 const figs = [];
@@ -926,7 +938,7 @@ if (fIdx) { const p = fIdx.p;
   const ju = /^https:\/\//.test(p.journalUrl || '') ? p.journalUrl : '';
   const R = p.results, mx = R && R.items ? Math.max(...R.items.map(x => +x.value || 0)) : 0;
   $('#featPub').innerHTML = `${safeImg(p.image) ? `<figure class="pic"><img src="${esc(safeImg(p.image))}" alt="${esc(p.imageAlt || '')}" loading="lazy"><figcaption>${esc(p.credit || '')}</figcaption></figure>` : '<div></div>'}
-   <div><p class="kicker">Featured paper</p><p class="t">${titleHtml(p)}</p><p class="a">${authorsHtml(p.authors)}</p><p class="v">${venueHtml(p)}</p>
+   <div><p class="kicker">${esc((D.labels || {}).featuredPaper || 'Featured paper')}</p><p class="t">${titleHtml(p)}</p><p class="a">${authorsHtml(p.authors)}</p><p class="v">${venueHtml(p)}</p>
    ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
    ${R && (R.items || []).length ? `<div class="bars" role="img" aria-label="${esc(R.title)}: ${esc(R.items.map(x => x.name + ' ' + x.value + (R.unit || '')).join(', '))}"><span class="bt">${esc(R.title)}</span>
      ${R.items.map(x => `<div class="bar${+x.value === mx ? ' top' : ''}"><span>${esc(x.name)}</span><i style="width:${Math.max(2, (+x.value / mx) * 100).toFixed(1)}%"></i><b>${esc(Number.isInteger(+x.value) ? x.value : (+x.value).toFixed(2))}${esc(R.unit || '')}</b></div>`).join('')}</div>` : ''}

@@ -24,6 +24,8 @@ collections:
             fields:
               - { label: Website address, name: url, widget: string }
               - { label: CV file (PDF), name: cvFile, widget: file, required: false }
+              - { label: Show 'Curriculum vitae' button at the top, name: showCvButton, widget: boolean, default: false, required: false }
+              - { label: Show 'Download CV' link in the footer, name: showCvFooter, widget: boolean, default: true, required: false }
               - { label: Profile photo, name: photo, widget: image, required: false }
               - label: Colours
                 name: colors
@@ -33,6 +35,107 @@ collections:
                   - { label: Accent (light mode), name: accent, widget: color }
                   - { label: Accent (dark mode), name: accentDark, widget: color }
                   - { label: Blue, name: blue, widget: color }
+          - label: Section headings, menu and visibility
+            name: sections
+            widget: object
+            collapsed: true
+            fields:
+              - label: Biography
+                name: about
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Research
+                name: research
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Publications (description is automatic)
+                name: publications
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Projects
+                name: projects
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Appointments & education
+                name: appointments
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Teaching & service
+                name: teaching
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Honours & awards
+                name: honours
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+              - label: Contact
+                name: contact
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Menu label, name: nav, widget: string }
+                  - { label: Short description under the heading, name: intro, widget: text, required: false }
+                  - { label: Show this section, name: show, widget: boolean, default: true }
+          - label: Small headings and button labels
+            name: labels
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Top button: Publications", name: pubButton, widget: string, required: false }
+              - { label: "Top button: Contact", name: contactButton, widget: string, required: false }
+              - { label: "Top button: CV", name: cvButton, widget: string, required: false }
+              - { label: "Biography: 'Recent' heading", name: recent, widget: string, required: false }
+              - { label: "Side box: Contact", name: contactBox, widget: string, required: false }
+              - { label: "Side box: Profiles", name: profilesBox, widget: string, required: false }
+              - { label: "Side box: Teaching this semester", name: semesterBox, widget: string, required: false }
+              - { label: "Publications: Featured paper label", name: featuredPaper, widget: string, required: false }
+              - { label: "Column: Appointments", name: appointmentsCol, widget: string, required: false }
+              - { label: "Column: Education", name: educationCol, widget: string, required: false }
+              - { label: "Teaching: courses heading", name: coursesLabel, widget: string, required: false }
+              - { label: "Column: Teaching appointments", name: teachingCol, widget: string, required: false }
+              - { label: "Column: Institutional service", name: serviceCol, widget: string, required: false }
+              - { label: "Column: Methods & expertise", name: methodsCol, widget: string, required: false }
+              - { label: "Honours: Conferences heading", name: conferences, widget: string, required: false }
+              - { label: "Keyword explanations: 'Read the full explanation'", name: readFull, widget: string, required: false }
+              - { label: "Footer: On this page", name: footerPage, widget: string, required: false }
+              - { label: "Footer: Elsewhere", name: footerLinks, widget: string, required: false }
+              - { label: "Footer: Download CV", name: footerCv, widget: string, required: false }
           - label: About you
             name: person
             widget: object
@@ -47,7 +150,6 @@ collections:
               - { label: Email, name: email, widget: string }
               - { label: Small line above your name, name: kicker, widget: string, required: false }
               - { label: Intro (hero), name: intro, widget: text }
-              - { label: Research section introduction, name: researchIntro, widget: text, required: false }
               - { label: Contact section text, name: contactIntro, widget: text, required: false }
               - { label: Focus tags (hero), name: focus, widget: list, required: false }
               - { label: Biography paragraphs, name: about, widget: list, field: { label: Paragraph, name: p, widget: text } }
