@@ -60,12 +60,6 @@ svg.lucide{width:17px;height:17px;flex:none}
 
 <!-- ============ UTILITY BAR + MASTHEAD ============ -->
 <style>
-.util{background:#001833;color:#b9c6d8;font-size:13.5px}
-.util .w{display:flex;align-items:center;gap:8px 22px;min-height:40px;flex-wrap:wrap}
-.util .inst{margin-right:auto}
-.util a{color:#dbe5f1;text-decoration:none}.util a:hover{color:#fff;text-decoration:underline}
-.util nav{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:640px){.util nav{display:none}}
 .mast{position:relative;overflow:hidden;background:var(--ox);color:#fff;isolation:isolate}
 .mast .lat{position:absolute;right:-60px;top:-40px;width:min(760px,70vw);height:auto;z-index:-1;opacity:.55}
 .mast::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 420px at 80% 30%,rgba(127,211,234,.14),transparent 70%)}
@@ -100,7 +94,7 @@ svg.lucide{width:17px;height:17px;flex:none}
 .figs a{color:#b9c6d8}.figs .src{align-self:center;border:0;font-size:12.5px;padding-right:0}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .ph{width:150px;align-self:start}.figs div{padding-right:20px;margin-right:20px}.figs b{font-size:32px}}
 </style>
-<div class="util"><div class="w"><span class="inst" id="instLine">Department of Computer Science and Engineering · Northern University of Business and Technology Khulna</span><nav aria-label="Profiles" id="utilLinks"></nav></div></div>
+
 <div class="mast">
  <svg class="lat" viewBox="0 0 760 520" aria-hidden="true" fill="none">
   <g stroke="#7fd3ea" stroke-opacity=".28" stroke-width="1">
@@ -224,7 +218,8 @@ main>section.alt{background:var(--alt)}
   .credit{font-size:12px;color:var(--mute);margin-top:6px}
   .feat .credit{color:#8fa3bf;margin-top:16px}
   .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:44px}
-  .gal figure{margin:0;background:var(--bg);border:1px solid var(--line);padding:10px}.gal img{width:100%;height:auto;max-height:440px;object-fit:contain;background:#fff}
+  .gal figure{margin:0;background:var(--bg);border:1px solid var(--line);padding:0;overflow:hidden}
+  .gal figcaption{padding:12px 14px 14px}.gal img{width:100%;height:auto;display:block;background:#001833}
   .gal figcaption{font-size:14px;color:var(--body);margin-top:8px;line-height:1.5}
   @media(max-width:700px){.finds{grid-template-columns:1fr}.finds div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.18)}.finds div{padding:12px 0}}
   .feat .kicker{color:var(--sky)}
@@ -264,7 +259,7 @@ main>section.alt{background:var(--alt)}
   <!-- PUBLICATIONS -->
   <style>
   .fp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3vw,40px);padding:clamp(20px,3vw,32px);background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--ox);margin-bottom:34px;box-shadow:0 24px 50px -40px rgba(0,33,71,.6)}
-  .fp .pic{margin:0}.fp .pic img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+  .fp .pic{margin:0}.fp .pic img{width:100%;aspect-ratio:1;object-fit:cover;object-position:30% 50%;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
   .fp .pic figcaption{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
   .fp .jl{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);color:var(--link);text-decoration:none;margin-top:8px}.fp .jl:hover{text-decoration:underline}
   .fp .sum{color:var(--body);font-size:15.5px;margin-top:12px}
@@ -550,7 +545,6 @@ if (!HL.length) $('#pHead').hidden = true; else $('#pPos').firstChild.textConten
 { const parts = String(P.affiliation || '').split(/,\s*(?=[^,]*$)/); $('#pAff').innerHTML = parts.filter(Boolean).map(esc).join('<br>'); }
 const RA = (P.researchAreas || []).filter(Boolean);
 if (RA.length) { $('#pAreas').innerHTML = `<b>Research areas:</b><span class="ras">${RA.map(a => `<span>${esc(a)}</span>`).join('')}</span>`; $('#pAreas').hidden = false; }
-if (P.affiliation) $('#instLine').textContent = P.affiliation.replace(', ', ' · ');
 $('#lede').textContent = P.intro || '';
 if (P.kicker !== undefined) { $('#pKick').textContent = P.kicker; $('#pKick').hidden = !P.kicker; }
 if (P.researchIntro) $('#sd-research').textContent = P.researchIntro;
@@ -567,7 +561,6 @@ const fa = pubs.filter(p => p.firstAuthor && p.status === 'Published').length; i
 const srcLink = links.find(l => l.label.toLowerCase().includes(String(M.source || '').toLowerCase().split(' ')[0] || '~'));
 $('#figs').innerHTML = figs.map(f => `<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('') +
   (has(M.citations) ? `<div class="src"><span>${srcLink ? `<a href="${esc(srcLink.url)}" target="_blank" rel="noopener">${esc(M.source)}</a>` : esc(M.source || '')}${M.asOf ? ', ' + esc(M.asOf) : ''}</span></div>` : '');
-$('#utilLinks').innerHTML = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('') + (S.cvFile ? `<a href="${esc(S.cvFile)}" class="cvlink" download>CV</a>` : '');
 
 /* rail */
 $('#pContacts').innerHTML =
@@ -606,7 +599,7 @@ if (FT && (FT.title || FT.image)) {
 }
 const gal = (FT && FT.gallery || []).filter(g => safeImg(g.image));
 $('#gal').innerHTML = gal.map(g => `<figure><img src="${esc(safeImg(g.image))}" alt="${esc(g.alt || g.caption || '')}" loading="lazy"><figcaption>${esc(g.caption || '')}</figcaption></figure>`).join('') +
-  (gal.length && FT.credit ? `<p class="credit" style="grid-column:1/-1;margin-top:-6px">${esc(FT.credit)}</p>` : '');
+  '';
 if (!gal.length) $('#gal').hidden = true;
 /* research */
 // Decorative motifs drawn for each research theme (chosen from its title)

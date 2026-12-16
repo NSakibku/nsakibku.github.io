@@ -212,8 +212,8 @@
         "Bismuth ferrite"
       ],
       "journalUrl": "https://www.sciencedirect.com/journal/ceramics-international",
-      "image": "assets/tem-bnf-mwcnt.jpg",
-      "imageAlt": "TEM image of bismuth nickel ferrite nanoparticles anchored on a multiwalled carbon nanotube wall, 50 nm scale bar",
+      "image": "assets/ill-tem-mwcnt.svg",
+      "imageAlt": "Illustration of ferrite nanoparticles anchored on a multiwalled carbon nanotube wall",
       "summary": "We grew sillenite Bi₂₅Fe₀.₅Ni₀.₅O₄₀ nanoparticles together with pristine multiwalled carbon nanotubes by two hydrothermal routes, separable addition and in-situ growth, at 0–5 wt% nanotube loading. The cubic sillenite phase is preserved, the band gap narrows with nanotube content, and the composites degrade methylene blue far faster under a low-power solar simulator, with no added sensitiser or pH adjustment.",
       "results": {
         "title": "Methylene blue degraded in 150 min",
@@ -241,7 +241,7 @@
           }
         ]
       },
-      "credit": "© 2025 Elsevier Ltd and Techna Group S.r.l. Reproduced from N. Sakib et al., Ceramics International (2025), doi:10.1016/j.ceramint.2025.09.037."
+      "credit": "Illustration based on the TEM observations in this paper."
     },
     {
       "title": "Effects of nickel substitution on structural, magnetic and optical properties of sillenite bismuth ferrite nanoparticles",
@@ -555,14 +555,14 @@
     ],
     "gallery": [
       {
-        "image": "assets/tem-bnf-mwcnt.jpg",
-        "alt": "TEM image of BNF nanoparticles on a multiwalled carbon nanotube wall",
-        "caption": "TEM: ferrite nanoparticles anchored on the nanotube wall (5 wt% MWCNT composite)."
+        "image": "assets/ill-tem-mwcnt.svg",
+        "alt": "Illustration of bismuth nickel ferrite nanoparticles anchored on the wall of a multiwalled carbon nanotube, with a 50 nm scale bar",
+        "caption": "Ferrite nanoparticles anchored on the nanotube wall (5 wt% MWCNT composite). Illustration based on the TEM observations in Sakib et al., Ceramics International (2025)."
       },
       {
-        "image": "assets/tem-lattice.jpg",
-        "alt": "High-resolution TEM image of BNF lattice fringes with d = 0.303 nm",
-        "caption": "HRTEM: lattice fringes of the ferrite nanoparticles, d = 0.303 nm."
+        "image": "assets/ill-hrtem.svg",
+        "alt": "Illustration of high-resolution TEM lattice fringes of a ferrite nanoparticle with interplanar spacing d = 0.303 nm",
+        "caption": "Lattice fringes of the ferrite nanoparticles, d = 0.303 nm. Illustration based on the HRTEM observations in the same paper."
       }
     ]
   }
