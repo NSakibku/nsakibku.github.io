@@ -182,6 +182,7 @@
         "TEM",
         "UV–Vis DRS",
         "VSM",
+        "Dielectric properties",
         "Raman"
       ]
     }
@@ -423,7 +424,7 @@
         "UV–Vis DRS",
         "Raman spectroscopy",
         "VSM (magnetic property analysis)",
-        "Dielectric property analysis"
+        "Dielectric properties"
       ]
     },
     {
@@ -746,10 +747,6 @@
       ]
     },
     {
-      "term": "Dielectric property analysis",
-      "definition": "Measuring how a material stores and loses electrical energy as the frequency of an applied electric field changes."
-    },
-    {
       "term": "OriginLab",
       "definition": "Scientific software for plotting data and fitting curves, used to prepare publication-quality graphs."
     },
@@ -826,6 +823,28 @@
         "Soft and hard magnets: a narrow loop (small Hc) means a soft magnet that is easy to magnetize and demagnetize; a wide loop means a hard magnet.",
         "Temperature: measuring M against temperature gives transition temperatures such as the Curie temperature.",
         "In this research: room-temperature VSM measurements up to 20 kOe (in a PPMS) showed weak ferromagnetism in S-BNF, with magnetic properties becoming softer as MWCNTs were added."
+      ]
+    },
+    {
+      "term": "Dielectric properties",
+      "aliases": [
+        "Dielectric property analysis",
+        "Dielectric measurement",
+        "Impedance spectroscopy"
+      ],
+      "definition": "How a material stores and loses electrical energy in an alternating electric field. The pellet is measured as a small capacitor over a range of frequencies, giving the dielectric constant, the dielectric loss and the AC conductivity, which reveal how charges move and polarize inside the material.",
+      "pointsTitle": "How it is measured and read",
+      "figure": "dielectric",
+      "points": [
+        "Sample: the powder is pressed into a pellet, often sintered, and both faces are coated with silver paste so the pellet forms a parallel-plate capacitor.",
+        "Instrument: an LCR meter or impedance analyser applies a small AC voltage and measures capacitance and loss across a frequency range, for example from about 100 Hz to a few MHz.",
+        "Dielectric constant: ε′ = C·d / (ε₀·A), where C is the capacitance, d the pellet thickness and A the electrode area. It shows how much more charge the material stores than vacuum.",
+        "Dielectric loss: tan δ = ε″ / ε′, the share of energy lost as heat in each cycle. Low loss is wanted for high-frequency and microwave devices.",
+        "Frequency dependence: at low frequency every polarization mechanism can follow the field, so ε′ is high. As frequency rises the slower mechanisms drop out one by one (interfacial, then orientational, ionic and electronic), so ε′ falls in steps with a loss peak at each step.",
+        "Maxwell–Wagner–Koops model: a ferrite behaves like conducting grains separated by poorly conducting grain boundaries. Charges pile up at the boundaries, giving a large ε′ at low frequency that falls as frequency rises.",
+        "AC conductivity: σac = ω·ε₀·ε′·tan δ. Its rise with frequency is linked to charge hopping, for example between Fe²⁺ and Fe³⁺ ions in ferrites.",
+        "Impedance spectroscopy: a Nyquist (Cole–Cole) plot of Z″ against Z′ separates the contributions of the grains and the grain boundaries.",
+        "In this research: a paper in preparation studies how Ni substitution tailors the frequency-dependent dielectric and magnetic properties of sillenite Bi₂₅NiₓFe₁₋ₓO₄₀ ferrites."
       ]
     }
   ]

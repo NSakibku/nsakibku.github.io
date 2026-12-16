@@ -680,7 +680,14 @@ vsm: `<svg viewBox="0 0 340 180" role="img" aria-label="VSM: a sample vibrates b
  <text x="150" y="126" text-anchor="middle" class="fs">pick-up coils</text>
  <path d="M96 140 H204" class="ar" marker-end="url(#mk8)"/><text x="210" y="144" class="fa">H</text>
  <text x="150" y="168" text-anchor="middle" class="fa">coil voltage ∝ magnetization M  →  M–H loop</text>
- <defs><marker id="mk8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`
+ <defs><marker id="mk8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+dielectric: `<svg viewBox="0 0 340 180" role="img" aria-label="Dielectric constant falling in steps as frequency rises, as interfacial, orientational, ionic and electronic polarization drop out, with a loss peak at each step">
+ <path d="M30 18 V150 H334" class="ax"/><text x="12" y="30" class="fa">ε′</text>
+ <path d="M34 40 H80 Q92 40 98 62 H150 Q162 62 168 88 H220 Q230 88 236 110 H280 Q290 110 296 132 H330" class="cb"/>
+ <path d="M34 142 H82 Q92 108 102 142 H152 Q162 110 172 142 H220 Q230 112 240 142 H280 Q290 114 300 142 H330" class="ar dash"/><text x="36" y="136" class="fa">tan δ</text>
+ <text x="36" y="32" class="fa">interfacial</text><text x="100" y="54" class="fa">orientational</text><text x="172" y="80" class="fa">ionic</text><text x="238" y="102" class="fa">electronic</text>
+ <text x="40" y="164" class="fs">Hz–kHz</text><text x="104" y="164" class="fs">MHz–GHz</text><text x="184" y="164" class="fs">IR</text><text x="244" y="164" class="fs">visible–UV</text>
+ <text x="182" y="177" text-anchor="middle" class="fs">frequency (log scale) →</text></svg>`
 };
 
 const richDef = (t, g, simple) => {
