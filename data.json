@@ -180,7 +180,10 @@
         "FTIR",
         "FESEM / TEM",
         "Raman"
-      ]
+      ],
+      "image": "assets/xrd-fig1.jpg",
+      "imageAlt": "XRD patterns of pristine MWCNTs with (002) and (100) peaks, S-BNF with the (310) peak, and the 1 wt% MWCNT composite, 2θ from 15° to 70°",
+      "credit": "XRD patterns from Fig. 1, Sakib et al., Ceramics International (2025). © 2025 Elsevier Ltd and Techna Group S.r.l."
     }
   ],
   "publications": [

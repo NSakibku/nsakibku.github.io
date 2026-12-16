@@ -151,6 +151,9 @@ collections:
               - { label: Icon, name: icon, widget: string, required: false }
               - { label: Description, name: text, widget: text }
               - { label: Tags, name: tags, widget: list, required: false }
+              - { label: "Figure (optional, replaces the drawing)", name: image, widget: image, required: false }
+              - { label: Figure description (for screen readers), name: imageAlt, widget: string, required: false }
+              - { label: Figure credit, name: credit, widget: string, required: false }
           - label: Publications
             name: publications
             widget: list
