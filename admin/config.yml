@@ -142,7 +142,7 @@ collections:
                   - { label: Image, name: image, widget: image }
                   - { label: Description (for screen readers), name: alt, widget: string, required: false }
                   - { label: Caption, name: caption, widget: string, required: false }
-          - label: "Key term definitions (shown under matching tags in the research cards)"
+          - label: "Key term definitions (open when a matching keyword is clicked: research cards, research areas, methods)"
             name: glossary
             widget: list
             required: false
@@ -150,6 +150,10 @@ collections:
             fields:
               - { label: Term (must match the tag exactly), name: term, widget: string }
               - { label: Short definition, name: definition, widget: text }
+              - { label: "Other spellings that should show this definition", name: aliases, widget: list, required: false }
+              - { label: "Heading for the list (e.g. Types, Key points)", name: pointsTitle, widget: string, required: false }
+              - { label: "List items (start with 'Name: ' to make the name bold)", name: points, widget: list, required: false }
+              - { label: Diagram, name: figure, widget: select, required: false, options: ["", bandgap, hysteresis, polarization, photocatalysis, bragg, nanotube, autoclave] }
           - label: Research interests
             name: interests
             widget: list

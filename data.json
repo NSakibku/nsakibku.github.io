@@ -569,7 +569,13 @@
   "glossary": [
     {
       "term": "Sillenite",
-      "definition": "A cubic, bismuth-rich crystal structure (the Bi₁₂MO₂₀ family, which includes Bi₂₅FeO₄₀). Its open lattice lets other metal ions be swapped in to tune its properties."
+      "definition": "A cubic, bismuth-rich crystal structure (the Bi₁₂MO₂₀ family, which includes Bi₂₅FeO₄₀). Its open lattice lets other metal ions be swapped in to tune its properties.",
+      "pointsTitle": "Key facts",
+      "points": [
+        "Cubic crystal structure with space group I23.",
+        "General formula Bi₁₂MO₂₀, where M can be Si, Ge, Ti or Fe, among others.",
+        "Absorbs visible light, which makes sillenites interesting for photocatalysis and optical devices."
+      ]
     },
     {
       "term": "Ni substitution",
@@ -577,31 +583,89 @@
     },
     {
       "term": "Ferrites",
-      "definition": "Ceramic compounds based on iron oxide. Many are magnetic and are used in electronics, sensors, catalysis and medicine."
+      "definition": "Ceramic compounds based on iron oxide. Many are magnetic and are used in electronics, sensors, catalysis and medicine.",
+      "pointsTitle": "Main families",
+      "points": [
+        "Spinel ferrites, AB₂O₄ (e.g. NiFe₂O₄, CoFe₂O₄): widely used soft magnets.",
+        "Garnet ferrites (e.g. Y₃Fe₅O₁₂): used in microwave devices.",
+        "Hexaferrites (e.g. BaFe₁₂O₁₉): hard magnets for permanent magnets.",
+        "Bismuth ferrites: perovskite BiFeO₃ and sillenite Bi₂₅FeO₄₀, studied for multiferroic and photocatalytic properties."
+      ]
     },
     {
       "term": "Band gap",
-      "definition": "The energy an electron needs to jump from the filled (valence) band to the empty (conduction) band. It decides which colours of light a material can absorb: a smaller gap means it can use more of visible sunlight."
+      "definition": "The energy an electron needs to jump from the filled (valence) band to the empty (conduction) band. It decides which colours of light a material can absorb: a smaller gap means it can use more of visible sunlight.",
+      "pointsTitle": "Types",
+      "figure": "bandgap",
+      "points": [
+        "Direct band gap: the top of the valence band and the bottom of the conduction band sit at the same electron momentum, so a photon alone can lift an electron across. These materials absorb and emit light strongly (e.g. GaAs).",
+        "Indirect band gap: the two band edges sit at different momenta, so the jump also needs a lattice vibration (phonon). Light absorption is weaker (e.g. silicon).",
+        "By size: metals have no gap, semiconductors roughly 0.1–4 eV, insulators larger. A gap below about 3 eV lets a material use visible light.",
+        "How it is measured: from UV–Vis diffuse reflectance data, using a Tauc plot."
+      ]
     },
     {
       "term": "Magnetism",
-      "definition": "How a material responds to a magnetic field, arising from the spins of its electrons. It is measured as magnetization versus applied field (a hysteresis loop)."
+      "definition": "How a material responds to a magnetic field, arising from the spins of its electrons. It is measured as magnetization versus applied field (a hysteresis loop).",
+      "pointsTitle": "Main types",
+      "figure": "hysteresis",
+      "points": [
+        "Diamagnetism: a weak repulsion from a magnetic field, present in all materials.",
+        "Paramagnetism: randomly pointing atomic moments that line up weakly with an applied field and relax when it is removed.",
+        "Ferromagnetism: neighbouring moments align in parallel, giving strong magnetism that can remain after the field is removed.",
+        "Antiferromagnetism: neighbouring moments point in opposite directions and cancel out.",
+        "Ferrimagnetism: opposite moments of unequal size, leaving a net magnetization. Most ferrites are ferrimagnetic.",
+        "From the hysteresis loop: saturation magnetization (Ms), remanence (Mr) and coercivity (Hc)."
+      ]
     },
     {
       "term": "Dielectrics",
-      "definition": "Insulating materials that become electrically polarised in an electric field and can store energy. They are described by their dielectric constant and loss, and how these change with frequency."
+      "definition": "Insulating materials that become electrically polarised in an electric field and can store energy. They are described by their dielectric constant and loss, and how these change with frequency.",
+      "pointsTitle": "Polarisation mechanisms",
+      "figure": "polarization",
+      "points": [
+        "Electronic: the electron cloud shifts slightly relative to the nucleus.",
+        "Ionic: positive and negative ions move a little in opposite directions.",
+        "Orientational (dipolar): permanent dipoles rotate to line up with the field.",
+        "Interfacial (space-charge): charges pile up at grain boundaries and interfaces.",
+        "As frequency rises, the slower mechanisms cannot keep up, so the dielectric constant usually falls with frequency."
+      ]
     },
     {
       "term": "MWCNTs",
-      "definition": "Multiwalled carbon nanotubes: several rolled-up sheets of graphene nested inside each other. They conduct electricity well and have a very large surface area."
+      "definition": "Multiwalled carbon nanotubes: several rolled-up sheets of graphene nested inside each other. They conduct electricity well and have a very large surface area.",
+      "pointsTitle": "Single- vs multi-walled",
+      "figure": "nanotube",
+      "points": [
+        "Single-walled (SWCNT): one rolled-up graphene sheet, about 1–2 nm across.",
+        "Multi-walled (MWCNT): several tubes nested inside each other, about 0.34 nm apart, typically several to tens of nanometres across.",
+        "Why they help in composites: high electrical conductivity, large surface area, and strength."
+      ]
     },
     {
       "term": "Hydrothermal",
-      "definition": "A way of growing crystals from a water-based solution sealed in a vessel and heated above 100 °C, so that the pressure rises. It gives fine, well-crystallised nanoparticles."
+      "definition": "A way of growing crystals from a water-based solution sealed in a vessel and heated above 100 °C, so that the pressure rises. It gives fine, well-crystallised nanoparticles.",
+      "pointsTitle": "Process steps",
+      "figure": "autoclave",
+      "points": [
+        "1. Dissolve the starting salts in water and adjust the solution.",
+        "2. Seal it in a Teflon-lined steel autoclave.",
+        "3. Heat above 100 °C (180 °C in the Ceramics International work); the pressure rises inside.",
+        "4. Crystals nucleate and grow from the hot solution.",
+        "5. Cool, wash and dry the powder."
+      ]
     },
     {
       "term": "Photocatalysis",
-      "definition": "Using a light-activated material to speed up a chemical reaction without being used up, for example breaking down dye pollutants in water under sunlight."
+      "definition": "Using a light-activated material to speed up a chemical reaction without being used up, for example breaking down dye pollutants in water under sunlight.",
+      "pointsTitle": "How it works",
+      "figure": "photocatalysis",
+      "points": [
+        "1. Light with energy at least equal to the band gap lifts electrons (e⁻) to the conduction band, leaving holes (h⁺) in the valence band.",
+        "2. The charges move to the surface. Many recombine and are wasted; carbon nanotubes help by carrying electrons away.",
+        "3. Electrons react with oxygen to form superoxide radicals (•O₂⁻); holes react with water to form hydroxyl radicals (•OH).",
+        "4. These radicals break dye molecules down, ultimately towards CO₂ and water."
+      ]
     },
     {
       "term": "Hydroxyapatite",
@@ -617,7 +681,15 @@
     },
     {
       "term": "XRD",
-      "definition": "X-ray diffraction. X-rays scattered by the crystal planes produce a pattern of peaks that identifies the crystal phase and gives lattice spacing and crystallite size."
+      "definition": "X-ray diffraction. X-rays scattered by the crystal planes produce a pattern of peaks that identifies the crystal phase and gives lattice spacing and crystallite size.",
+      "pointsTitle": "What the pattern tells us",
+      "figure": "bragg",
+      "points": [
+        "Bragg's law, nλ = 2d sinθ: peaks appear only at angles where waves reflected from neighbouring planes reinforce each other.",
+        "Peak positions identify the crystal phase and give the spacing d between planes.",
+        "Peak width gives the crystallite size through the Scherrer equation, D = Kλ / (β cosθ).",
+        "Peak shifts reveal strain or atoms of a different size substituted into the lattice."
+      ]
     },
     {
       "term": "FTIR",
@@ -629,7 +701,50 @@
     },
     {
       "term": "Raman",
-      "definition": "Raman spectroscopy. Laser light scattered by vibrating atoms shifts slightly in energy, giving a fingerprint of the structure, bonding and defects."
+      "definition": "Raman spectroscopy. Laser light scattered by vibrating atoms shifts slightly in energy, giving a fingerprint of the structure, bonding and defects.",
+      "aliases": [
+        "Raman spectroscopy"
+      ]
+    },
+    {
+      "term": "Ferrite Nanomaterials",
+      "definition": "Iron-oxide-based ceramics made as particles only a few to about a hundred nanometres across. At this size their magnetic, optical and electrical behaviour changes, which can be tuned for new uses."
+    },
+    {
+      "term": "MWCNT Nanocomposites",
+      "definition": "Materials that combine nanoparticles with multiwalled carbon nanotubes, joining the particles' useful properties with the tubes' high conductivity and large surface area."
+    },
+    {
+      "term": "UV–Vis DRS",
+      "definition": "UV–visible diffuse reflectance spectroscopy. It measures how much ultraviolet and visible light a powder reflects, and is used to work out its band gap."
+    },
+    {
+      "term": "Magnetic property analysis",
+      "definition": "Measuring magnetization against an applied magnetic field (a hysteresis loop) to find properties such as saturation magnetization and coercivity."
+    },
+    {
+      "term": "Dielectric property analysis",
+      "definition": "Measuring how a material stores and loses electrical energy as the frequency of an applied electric field changes."
+    },
+    {
+      "term": "OriginLab",
+      "definition": "Scientific software for plotting data and fitting curves, used to prepare publication-quality graphs."
+    },
+    {
+      "term": "FullProf Suite",
+      "definition": "Crystallography software for Rietveld refinement: fitting a whole XRD pattern to a structural model to extract lattice parameters, crystallite size and phase amounts."
+    },
+    {
+      "term": "ImageJ",
+      "definition": "Open-source image-analysis software, used for example to measure particle sizes from electron-microscope images."
+    },
+    {
+      "term": "MATLAB",
+      "definition": "A numerical computing environment for analysing data, building models and running simulations."
+    },
+    {
+      "term": "C",
+      "definition": "A general-purpose programming language, often used to write fast numerical and scientific code."
     }
   ]
 }

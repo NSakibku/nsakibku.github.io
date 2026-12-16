@@ -79,6 +79,12 @@ svg.lucide{width:17px;height:17px;flex:none}
 .ra b{font-weight:600;color:#b9c6d8}
 .ra .ras{display:flex;flex-wrap:wrap;overflow:hidden;flex:1 1 260px;row-gap:2px}
 .ra .ras span{color:var(--sky);margin-left:-22px;padding-right:22px;white-space:nowrap}
+.ra{flex-wrap:wrap}
+.hero .ra button.hterm{background:none;border:0;padding:0;min-height:0;font:inherit;color:var(--sky);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer;border-radius:0}
+.hero .ra button.hterm:hover,.hero .ra button.hterm[aria-expanded=true]{background:none;color:#fff;text-decoration-style:solid}
+.hero .ra button.hterm::after{font-size:9px}
+.hero .ra .def.hdef{flex-basis:100%;margin-top:12px;background:rgba(255,255,255,.08);border-left-color:var(--sky);color:#dbe5f1;max-width:680px}
+.hero .ra .def.hdef b{color:#fff}
 .ra .ras span::before{content:"·";display:inline-block;width:22px;text-align:center;color:#8fa3bf}
 @media(max-width:560px){.hl{margin-left:-11px;row-gap:6px}.hl li{padding:0 10px 0 11px}}
 .hero .t span{display:block;color:#b9c6d8;font-weight:400;font-size:16px}
@@ -251,6 +257,26 @@ main>section.alt{background:var(--alt)}
   .term::after{content:" ▾";font-size:10px}.term[aria-expanded=true]::after{content:" ▴"}
   .def{margin-top:10px;padding:12px 14px;background:var(--alt);border-left:3px solid var(--acc);font-size:14px;line-height:1.55;color:var(--body)}
   .def b{color:var(--ink);font-weight:600}
+  .def p,.theme .def p{margin:0;text-align:left;hyphens:manual;-webkit-hyphens:manual}.def .dh{font:600 12.5px var(--sans);color:var(--acc);margin:10px 0 4px}
+  .def ul,.def ol{margin:0;padding-left:20px;display:grid;gap:4px}.def li{font-size:13.5px;line-height:1.5}
+  .dfig{margin:12px 0 2px;padding:10px;background:var(--bg);border:1px solid var(--line)}
+  .dfig svg{display:block;width:100%;height:auto;max-width:380px;margin:0 auto;font-family:var(--sans)}
+  .dfig .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+  .dfig .cb{stroke:var(--acc);stroke-width:2.4;fill:none}.dfig .vb{stroke:var(--ox);stroke-width:2.4;fill:none}
+  :root[data-theme=dark] .dfig .vb{stroke:#9cc8f5}
+  .dfig .ar{stroke:#e0a400;stroke-width:2;fill:none}.dfig .dash{stroke-dasharray:5 4}.dfig .mkf{fill:#e0a400}.dfig .sun{stroke:#f2b705}
+  .dfig .dot{fill:var(--acc)}.dfig .hole{fill:var(--bg);stroke:var(--acc);stroke-width:2}
+  .dfig .ft{font-size:12px;font-weight:600;fill:var(--ink)}.dfig .fs{font-size:11px;fill:var(--body)}.dfig .fa{font-size:11.5px;font-weight:600;fill:#b77f00}
+  :root[data-theme=dark] .dfig .fa{fill:#ffd166}
+  .dfig .pl{fill:color-mix(in srgb,var(--mute) 25%,transparent);stroke:var(--mute)}
+  .dfig .dp{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc)}
+  .dfig .pt{fill:color-mix(in srgb,var(--acc) 10%,transparent);stroke:var(--acc);stroke-width:1.5}
+  .dfig .wall{fill:none;stroke:var(--acc);stroke-width:2.2}
+  .dfig .liner{fill:var(--bg);stroke:var(--mute)}.dfig .sol{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
+  .dfig .heat{stroke:#e2572b;stroke-width:2;fill:none}
+  .sterm{margin:3px 4px 3px 0}
+  .splain{display:inline-block;margin:3px 10px 3px 0;font-size:14.5px}
+  .splain+.splain::before{content:"";}
   .def a{font-weight:600;white-space:nowrap}
   .kw span{font:500 12.5px var(--sans);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
   @media(max-width:600px){.themes{grid-template-columns:1fr}.themes .theme,.themes .theme:nth-child(4):nth-last-child(2),.themes .theme:nth-child(5):last-child{grid-column:auto}}
@@ -536,6 +562,70 @@ const uniq = a => [...new Set(a)].filter(v => v != null && v !== '');
 const has = v => v !== null && v !== undefined && v !== '';
 const org = s => String(s || '').split(',').pop().trim();
 
+/* key-term explanations (glossary in data.json; aliases allowed) */
+const GL = {}; (D.glossary || []).forEach(g => [g.term, ...(g.aliases || [])].forEach(t => { if (t) GL[String(t).toLowerCase()] = g; }));
+const gl = t => GL[String(t).toLowerCase()];
+// Concept diagrams used inside the key-term explanations (drawn in the page's colours)
+const FIG = {
+bandgap: `<svg viewBox="0 0 340 180" role="img" aria-label="Energy versus momentum diagrams of a direct and an indirect band gap">
+ <g class="fx"><text x="85" y="14" text-anchor="middle" class="ft">Direct gap</text><text x="255" y="14" text-anchor="middle" class="ft">Indirect gap</text>
+ <path d="M14 168 H160 M14 168 V24 M180 168 H330 M180 168 V24" class="ax"/><text x="154" y="178" class="fs">k</text><text x="4" y="30" class="fs">E</text><text x="324" y="178" class="fs">k</text><text x="170" y="30" class="fs">E</text></g>
+ <path d="M35 22 Q85 82 135 22" class="cb"/><path d="M35 160 Q85 96 135 160" class="vb"/>
+ <path d="M85 124 V58" class="ar" marker-end="url(#mk)"/><text x="92" y="96" class="fa">hν</text><text x="140" y="40" class="fs">CB</text><text x="140" y="150" class="fs">VB</text>
+ <path d="M240 22 Q290 82 330 30" class="cb"/><path d="M190 160 Q225 96 270 160" class="vb"/>
+ <path d="M227 124 L286 58" class="ar dash" marker-end="url(#mk)"/><text x="262" y="104" class="fa">hν + phonon</text>
+ <defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+hysteresis: `<svg viewBox="0 0 340 180" role="img" aria-label="Magnetic hysteresis loop showing saturation magnetization, remanence and coercivity">
+ <path d="M40 90 H300 M170 14 V168" class="ax"/><text x="304" y="94" class="fs">H</text><text x="176" y="20" class="fs">M</text>
+ <path d="M280 32 C 220 32, 182 44, 170 60 S 150 84, 140 90 S 92 148, 60 148" class="cb"/>
+ <path d="M60 148 C 120 148, 158 136, 170 120 S 190 96, 200 90 S 248 32, 280 32" class="vb"/>
+ <circle cx="280" cy="32" r="3.5" class="dot"/><text x="286" y="30" class="fa">Ms</text>
+ <circle cx="170" cy="60" r="3.5" class="dot"/><text x="132" y="58" class="fa">Mr</text>
+ <circle cx="200" cy="90" r="3.5" class="dot"/><text x="203" y="106" class="fa">Hc</text></svg>`,
+polarization: `<svg viewBox="0 0 340 180" role="img" aria-label="Capacitor with dipoles lining up in an electric field">
+ <rect x="40" y="24" width="10" height="132" class="pl"/><rect x="290" y="24" width="10" height="132" class="pl"/>
+ <text x="38" y="18" class="fa">+</text><text x="290" y="18" class="fa">−</text>
+ ${[0,1,2].map(r => [0,1,2,3].map(c => `<g transform="translate(${88 + c*52} ${50 + r*40})"><rect x="-17" y="-9" width="34" height="18" rx="9" class="dp"/><text x="-9" y="4" class="fs">−</text><text x="5" y="4" class="fs">+</text></g>`).join('')).join('')}
+ <path d="M110 172 H230" class="ar" marker-end="url(#mk2)"/><text x="236" y="176" class="fa">E</text>
+ <defs><marker id="mk2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+photocatalysis: `<svg viewBox="0 0 340 180" role="img" aria-label="Photocatalyst particle: light excites electrons and holes that form radicals and break down dye">
+ <circle cx="110" cy="96" r="62" class="pt"/>
+ <path d="M70 72 H150" class="cb"/><path d="M70 122 H150" class="vb"/><text x="76" y="66" class="fs">CB</text><text x="76" y="138" class="fs">VB</text>
+ <circle cx="122" cy="72" r="5" class="dot"/><text x="118" y="62" class="fa">e⁻</text><circle cx="122" cy="122" r="5" class="hole"/><text x="118" y="148" class="fa">h⁺</text>
+ <path d="M122 118 V78" class="ar" marker-end="url(#mk3)"/>
+ <path d="M20 18 L62 52" class="ar sun" marker-end="url(#mk3)"/><text x="10" y="14" class="fa">hν ≥ Eg</text>
+ <path d="M150 72 L212 50" class="ar" marker-end="url(#mk3)"/><text x="216" y="48" class="fs">O₂ → •O₂⁻</text>
+ <path d="M150 122 L212 140" class="ar" marker-end="url(#mk3)"/><text x="216" y="146" class="fs">H₂O → •OH</text>
+ <path d="M262 62 V128" class="ar dash"/><text x="268" y="90" class="fa">dye →</text><text x="268" y="106" class="fa">CO₂ + H₂O</text>
+ <defs><marker id="mk3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+bragg: `<svg viewBox="0 0 340 180" role="img" aria-label="Bragg diffraction from two crystal planes separated by spacing d">
+ <path d="M40 110 H300 M40 152 H300" class="ax"/>
+ ${[0,1,2,3,4,5,6].map(i => `<circle cx="${60 + i*38}" cy="110" r="4" class="dot"/><circle cx="${60 + i*38}" cy="152" r="4" class="dot"/>`).join('')}
+ <path d="M60 40 L136 110 L212 40" class="ar"/><path d="M80 82 L174 152 L268 82" class="ar dash"/>
+ <path d="M24 110 V152" class="ar" marker-start="url(#mk4)" marker-end="url(#mk4)"/><text x="10" y="136" class="fa">d</text>
+ <text x="98" y="104" class="fa">θ</text><text x="192" y="20" class="ft">nλ = 2d sinθ</text>
+ <defs><marker id="mk4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mkf"/></marker></defs></svg>`,
+nanotube: `<svg viewBox="0 0 340 180" role="img" aria-label="Cross-sections of a single-walled and a multi-walled carbon nanotube">
+ <circle cx="85" cy="92" r="24" class="wall"/><text x="85" y="160" text-anchor="middle" class="ft">Single-walled</text>
+ ${[16,26,36,46].map(r => `<circle cx="215" cy="92" r="${r}" class="wall"/>`).join('')}<text x="215" y="160" text-anchor="middle" class="ft">Multi-walled</text>
+ <path d="M251 92 H262" class="ar"/><text x="266" y="88" class="fs">≈0.34 nm</text><text x="266" y="102" class="fs">between walls</text></svg>`,
+autoclave: `<svg viewBox="0 0 340 180" role="img" aria-label="Teflon-lined steel autoclave heated to grow crystals from solution">
+ <rect x="110" y="26" width="120" height="132" rx="8" class="pl"/><rect x="100" y="16" width="140" height="16" rx="4" class="pl"/>
+ <rect x="126" y="42" width="88" height="106" rx="6" class="liner"/><rect x="128" y="92" width="84" height="54" rx="4" class="sol"/>
+ ${[[146,128],[166,118],[186,132],[200,112],[156,104]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4" class="dot"/>`).join('')}
+ <path d="M140 172 q6 -8 0 -16 M170 172 q6 -8 0 -16 M200 172 q6 -8 0 -16" class="heat"/>
+ <text x="244" y="58" class="fs">steel autoclave</text><text x="244" y="76" class="fs">Teflon liner</text><text x="244" y="120" class="fs">solution → crystals</text>
+ <text x="10" y="64" class="fa">sealed:</text><text x="10" y="80" class="fs">pressure rises</text><text x="10" y="170" class="fa">heat &gt; 100 °C</text></svg>`
+};
+
+const richDef = (t, g, simple) => {
+  const pts = simple ? [] : (g.points || []).filter(Boolean);
+  const pt = p => { const m = String(p).match(/^([^:]{2,40}):\s(.+)$/); return m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(p); };
+  const fig = !simple && FIG[g.figure] ? `<figure class="dfig">${FIG[g.figure]}</figure>` : '';
+  const numbered = pts.length && pts.every(p => /^\d+\.\s/.test(p));
+  const list = !pts.length ? '' : numbered ? `<ol>${pts.map(p => `<li>${pt(String(p).replace(/^\d+\.\s/, ''))}</li>`).join('')}</ol>` : `<ul>${pts.map(p => `<li>${pt(p)}</li>`).join('')}</ul>`;
+  return `<p><b>${esc(t)}</b> ${esc(g.definition)}</p>${pts.length ? `<p class="dh">${esc(g.pointsTitle || 'Key points')}</p>${list}` : ''}${fig}`;
+};
 /* theme */
 const root = document.documentElement;
 try { const t = localStorage.getItem('ns-theme'); if (t) root.dataset.theme = t; } catch (e) {}
@@ -551,7 +641,12 @@ $('#pHead').innerHTML = HL.map(h => `<li>${esc(h)}</li>`).join('');
 if (!HL.length) $('#pHead').hidden = true; else $('#pPos').firstChild.textContent = ''; // headline replaces the plain title
 { const parts = String(P.affiliation || '').split(/,\s*(?=[^,]*$)/); $('#pAff').innerHTML = parts.filter(Boolean).map(esc).join('<br>'); }
 const RA = (P.researchAreas || []).filter(Boolean);
-if (RA.length) { $('#pAreas').innerHTML = `<b>Research areas:</b><span class="ras">${RA.map(a => `<span>${esc(a)}</span>`).join('')}</span>`; $('#pAreas').hidden = false; }
+if (RA.length) {
+  $('#pAreas').innerHTML = `<b>Research areas:</b><span class="ras">${RA.map((a, k) => gl(a) ? `<span><button type="button" class="term hterm" aria-expanded="false" aria-controls="ra-${k}">${esc(a)}</button></span>` : `<span>${esc(a)}</span>`).join('')}</span>`;
+  $('#pAreas').hidden = false;
+  $('#pAreas').classList.add('termbox');
+  $('#pAreas').insertAdjacentHTML('beforeend', RA.map((a, k) => gl(a) ? `<div class="def hdef" id="ra-${k}" hidden>${richDef(a, gl(a), true)}</div>` : '').join(''));
+}
 $('#lede').textContent = P.intro || '';
 if (P.kicker !== undefined) { $('#pKick').textContent = P.kicker; $('#pKick').hidden = !P.kicker; }
 if (P.researchIntro) $('#sd-research').textContent = P.researchIntro;
@@ -642,19 +737,18 @@ const ART = {
     </g>`
 };
 // Keyword definitions shown inside each card (from the glossary in data.json)
-const GL = Object.fromEntries((D.glossary || []).map(g => [String(g.term).toLowerCase(), g]));
 let termSeq = 0;
 const termsHtml = tags => {
   if (!tags.length) return '';
   const id = 'tm' + (termSeq++);
-  return `<div class="kw terms">${tags.map((t, k) => { const g = GL[String(t).toLowerCase()];
+  return `<div class="termbox"><div class="kw terms">${tags.map((t, k) => { const g = gl(t);
       return g ? `<button type="button" class="term" aria-expanded="false" aria-controls="${id}-${k}">${esc(t)}</button>` : `<span>${esc(t)}</span>`; }).join('')}</div>
-    ${tags.map((t, k) => { const g = GL[String(t).toLowerCase()]; if (!g) return '';
-      return `<div class="def" id="${id}-${k}" hidden><b>${esc(t)}</b> ${esc(g.definition)}</div>`; }).join('')}`;
+    ${tags.map((t, k) => { const g = gl(t); if (!g) return '';
+      return `<div class="def" id="${id}-${k}" hidden>${richDef(t, g)}</div>`; }).join('')}</div>`;
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('.term'); if (!b) return;
-  const card = b.closest('.theme'), open = b.getAttribute('aria-expanded') === 'true';
+  const card = b.closest('.termbox'), open = b.getAttribute('aria-expanded') === 'true';
   card.querySelectorAll('.term').forEach(x => x.setAttribute('aria-expanded', 'false'));
   card.querySelectorAll('.def').forEach(x => x.hidden = true);
   if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
@@ -765,7 +859,7 @@ $('#courseList').innerHTML = courses.map(c => {
 if (!courses.length) { $('#courseList').hidden = true; $('#courseLbl').hidden = true; }
 $('#teachList').innerHTML = (D.experience || []).filter(x => /lecturer/i.test(x.role)).map(x => `<li>${esc(x.role)}, ${esc(org(x.org))} (${esc(x.period)})</li>`).join('');
 $('#svcList').innerHTML = (D.service || []).map(s => `<li>${esc(s)}</li>`).join('');
-$('#skillList').innerHTML = (D.skills || []).map(s => `<dt>${esc(s.group)}</dt><dd>${(s.items || []).map(esc).join(', ')}</dd>`).join('');
+$('#skillList').innerHTML = (D.skills || []).map((s, gi) => `<dt>${esc(s.group)}</dt><dd class="termbox">${(s.items || []).map((t, k) => gl(t) ? `<button type="button" class="term sterm" aria-expanded="false" aria-controls="sk-${gi}-${k}">${esc(t)}</button>` : `<span class="splain">${esc(t)}</span>`).join('')}${(s.items || []).map((t, k) => gl(t) ? `<div class="def" id="sk-${gi}-${k}" hidden>${richDef(t, gl(t))}</div>` : '').join('')}</dd>`).join('');
 
 /* honours, conferences */
 $('#achList').innerHTML = (D.achievements || []).map(a => `<div class="hc"><i data-lucide="${esc(a.icon || 'award')}"></i><div><span class="when">${esc(a.when || '')}</span><h3>${esc(a.title)}</h3><p>${esc(a.by)}</p>
