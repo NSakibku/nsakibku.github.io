@@ -5,6 +5,7 @@
     "showCvButton": false,
     "showCvFooter": true,
     "photo": "photo.jpg",
+    "animations": true,
     "colors": {
       "navy": "#0b1a33",
       "accent": "#0891b2",

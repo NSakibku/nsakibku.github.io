@@ -27,6 +27,7 @@ collections:
               - { label: Show 'Curriculum vitae' button at the top, name: showCvButton, widget: boolean, default: false, required: false }
               - { label: Show 'Download CV' link in the footer, name: showCvFooter, widget: boolean, default: true, required: false }
               - { label: Profile photo, name: photo, widget: image, required: false }
+              - { label: Animations (fade-ins, counting numbers, drawing diagrams), name: animations, widget: boolean, default: true, required: false }
               - label: Colours
                 name: colors
                 widget: object
