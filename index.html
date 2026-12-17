@@ -567,6 +567,30 @@ footer{background:var(--ox);color:#b9c6d8;font-size:14px;margin-top:40px}
 .anim .dfig .drw{stroke-dasharray:1;animation:drawIn 1.1s cubic-bezier(.4,0,.2,1) both}
 .anim .dfig .fin{animation:fadeIn .6s .5s both}
 .anim .theme .art svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.anim .theme:hover .art svg{transform:scale(1.04)}
+/* ---- extra effects ---- */
+@keyframes nameShine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes glowPulse{0%,100%{box-shadow:0 24px 50px -20px rgba(0,0,0,.6),0 0 0 0 rgba(127,211,234,0)}50%{box-shadow:0 24px 50px -20px rgba(0,0,0,.6),0 0 0 8px rgba(127,211,234,.12)}}
+#mastFx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.anim .hero h1{background:linear-gradient(100deg,#fff 0 42%,#9ee6f7 50%,#fff 58% 100%);background-size:260% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .75s cubic-bezier(.2,.7,.2,1) both,nameShine 2.6s .9s ease-in-out both}
+.anim .hero .ph{animation:photoIn .9s cubic-bezier(.2,.7,.2,1) both,glowPulse 6s 1.5s ease-in-out infinite}
+.anim .sh::after{width:0;transition:width 1s .25s cubic-bezier(.2,.7,.2,1)}.anim .sh.in::after{width:72px}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),#7fd3ea);z-index:70;pointer-events:none}
+.anim .links a{border-bottom:0;background:linear-gradient(var(--acc),var(--acc)) 50% 100%/0 2px no-repeat;transition:background-size .3s,color .2s}
+.anim .links a.on,.anim .links a:hover{background-size:calc(100% - 20px) 2px}
+.anim .btn{position:relative;overflow:hidden;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.anim .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+.anim .btn:hover::after{left:120%}.anim .btn:hover{transform:translateY(-2px)}
+.anim .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .7s cubic-bezier(.2,.7,.2,1)}
+.anim .tilt.rv:not(.in){transform:translateY(22px)}
+.anim .tilt.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0))}
+.anim .tilt.hov{--ty:-4px;box-shadow:0 22px 40px -24px rgba(0,33,71,.45)}
+.anim .tilt::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(127,211,234,.16),transparent 65%);opacity:0;transition:opacity .3s}
+.anim .tilt.hov::before{opacity:1}
+.anim .theme,.anim .proj,.anim .hc{position:relative}
+.anim .theme .art .drw{stroke-dasharray:1;animation:drawIn 1.6s cubic-bezier(.4,0,.2,1) both}
+.anim .theme .art .fin{animation:fadeIn .8s .7s both}
+.anim .theme .art .num{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.anim .theme.hov .art .num{transform:rotate(-8deg) scale(1.08)}
+.anim .figs div b{transition:transform .3s,color .3s}.anim .figs div:hover b{transform:translateY(-3px);color:#9ee6f7}
 @media print{.anim .rv{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){.anim .rv{opacity:1;transform:none}}
 #toTop{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;background:var(--ox);color:#fff;border-color:var(--ox)}#toTop.show{opacity:1;pointer-events:auto}
@@ -1122,6 +1146,48 @@ if (MOTION) {
   new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (m.attributeName === 'hidden' && !t.hidden && t.classList && t.classList.contains('def')) drawFigs(t); }))
     .observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   document.addEventListener('toggle', e => { if (e.target.open) drawFigs(e.target); }, true);
+}
+if (MOTION) {
+  /* scroll progress */
+  const pr = document.createElement('div'); pr.id = 'progress'; document.body.appendChild(pr);
+  const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; pr.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+  /* drifting atoms behind the masthead, linked when close, drawn towards the pointer */
+  const mast = document.querySelector('.mast');
+  if (mast) { const cv = document.createElement('canvas'); cv.id = 'mastFx'; cv.setAttribute('aria-hidden', 'true'); mast.prepend(cv);
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, run = true, ptr = null, pts = [];
+    const size = () => { const r = mast.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(70, W * H / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .8 })); };
+    size(); addEventListener('resize', size);
+    mast.addEventListener('pointermove', e => { const r = mast.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    mast.addEventListener('pointerleave', () => { ptr = null; });
+    new IntersectionObserver(es => { run = es[0].isIntersecting; if (run) requestAnimationFrame(loop); }).observe(mast);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && run) requestAnimationFrame(loop); });
+    function loop() { if (!run || document.hidden) return; ctx.clearRect(0, 0, W, H);
+      for (const p of pts) { if (ptr) { const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy); if (d < 160 && d > 1) { p.vx += dx / d * .012; p.vy += dy / d * .012; } }
+        p.vx *= .99; p.vy *= .99; const sp = Math.hypot(p.vx, p.vy); if (sp < .08) { p.vx += (Math.random() - .5) * .05; p.vy += (Math.random() - .5) * .05; }
+        p.x += p.vx; p.y += p.vy; if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10; }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 120) { ctx.strokeStyle = `rgba(127,211,234,${(1 - d / 120) * .28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      if (ptr) for (const p of pts) { const d = Math.hypot(ptr.x - p.x, ptr.y - p.y); if (d < 140) { ctx.strokeStyle = `rgba(158,230,247,${(1 - d / 140) * .35})`; ctx.beginPath(); ctx.moveTo(ptr.x, ptr.y); ctx.lineTo(p.x, p.y); ctx.stroke(); } }
+      for (const p of pts) { ctx.fillStyle = 'rgba(158,230,247,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+      requestAnimationFrame(loop); }
+    requestAnimationFrame(loop); }
+  /* cards tilt towards the pointer, with a soft glow */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const tiltify = () => { if (!fine) return; document.querySelectorAll('.theme,.proj,.hc').forEach(c => { if (c.classList.contains('tilt')) return; c.classList.add('tilt');
+    c.addEventListener('pointerenter', () => { c.style.transitionDelay = '0s'; });
+    c.addEventListener('pointermove', e => { if (e.target.closest('.def')) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); return; }
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * 6).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%'); c.classList.add('hov'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.classList.remove('hov'); }); }); };
+  tiltify(); new MutationObserver(tiltify).observe(document.querySelector('main'), { childList: true, subtree: true });
+  /* research-card drawings sketch themselves when they come into view */
+  const sketch = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; sketch.unobserve(en.target);
+    en.target.querySelectorAll('path,line,polyline').forEach((p, i) => { p.setAttribute('pathLength', '1'); p.style.animationDelay = Math.min(i * 0.05, 0.9) + 's'; p.classList.add('drw'); });
+    en.target.querySelectorAll('circle,ellipse,rect,text').forEach(el => el.classList.add('fin')); }), { threshold: 0.3 });
+  document.querySelectorAll('.theme .art:not(.photo) svg').forEach(s => sketch.observe(s));
 }
 const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => { const on = a.hash === '#' + en.target.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
