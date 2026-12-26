@@ -515,7 +515,7 @@ main>section.alt{background:var(--alt)}
   <section id="contact" aria-labelledby="hCon"><div class="w">
    <div class="sh"><h2 id="hCon">Contact</h2></div>
    <div class="cgrid">
-    <div class="prose"><p id="conIntro">I welcome enquiries about research collaboration, graduate study and academic opportunities.</p><p>Email is the most reliable way to reach me:</p><a class="cbig" id="cEmail" href="mailto:sakib@phy.ku.ac.bd">sakib@phy.ku.ac.bd</a><p class="calt" id="cEmailAlt">or <a href="mailto:sakib.ku16@gmail.com">sakib.ku16@gmail.com</a></p><ul class="cl" id="cProfiles"></ul></div>
+    <div class="prose"><p id="conIntro">I welcome enquiries about research collaboration, graduate study and academic opportunities.</p><p>Email is the most reliable way to reach me:</p><div class="cmails"><div><span class="ctag">Official</span><a class="cbig" id="cEmail" href="mailto:sakib@phy.ku.ac.bd">sakib@phy.ku.ac.bd</a></div><div id="cEmailAltBox"><span class="ctag">Personal</span><a class="cbig" id="cEmailAlt" href="mailto:sakib.ku16@gmail.com">sakib.ku16@gmail.com</a></div></div><ul class="cl" id="cProfiles"></ul></div>
     <form id="cform" novalidate>
      <div class="two">
       <label for="fName">Name<input id="fName" name="name" autocomplete="name" required maxlength="100"><span class="err" id="eName"></span></label>
@@ -593,7 +593,7 @@ footer{background:var(--ox);color:#b9c6d8;font-size:14px;margin-top:40px}
 .anim .figs div b{transition:transform .3s,color .3s}.anim .figs div:hover b{transform:translateY(-3px);color:#9ee6f7}
 @media print{.anim .rv{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){.anim .rv{opacity:1;transform:none}}
-.calt{margin:8px 0 0;color:var(--mute);font-size:15px}.calt a{color:var(--acc)}
+.cmails{display:grid;gap:14px;margin:10px 0 18px}.cmails>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.ctag{font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.cmails .cbig{margin:0;overflow-wrap:anywhere}
 #toTop{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;background:var(--ox);color:#fff;border-color:var(--ox)}#toTop.show{opacity:1;pointer-events:auto}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:3px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.show{opacity:1}
 </style>
@@ -1077,7 +1077,7 @@ if (!confs.length) { $('#confList').hidden = true; $('#confList').previousElemen
 
 /* contact */
 if (P.email) { $('#cEmail').href = 'mailto:' + P.email; $('#cEmail').textContent = P.email; }
-if (P.emailAlt) $('#cEmailAlt').innerHTML = `or <a href="mailto:${esc(P.emailAlt)}">${esc(P.emailAlt)}</a>`; else $('#cEmailAlt').hidden = true;
+if (P.emailAlt) { $('#cEmailAlt').href = 'mailto:' + P.emailAlt; $('#cEmailAlt').textContent = P.emailAlt; } else $('#cEmailAltBox').hidden = true;
 $('#yr').textContent = new Date().getFullYear();
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
