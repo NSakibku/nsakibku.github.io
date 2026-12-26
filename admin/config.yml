@@ -147,8 +147,9 @@ collections:
               - { label: "Headline under your name (one part per item, shown with | dividers)", name: headline, widget: list, required: false }
               - { label: "Research areas (shown under your affiliation)", name: researchAreas, widget: list, required: false }
               - { label: "Affiliation (Department, University) — the last comma starts a new line", name: affiliation, widget: string, required: false }
-              - { label: Location, name: location, widget: string, required: false }
-              - { label: Email, name: email, widget: string }
+              - { label: Contact address, name: location, widget: string, required: false }
+              - { label: Email (official), name: email, widget: string }
+              - { label: Second email (optional), name: emailAlt, widget: string, required: false }
               - { label: Small line above your name, name: kicker, widget: string, required: false }
               - { label: Intro (hero), name: intro, widget: text }
               - { label: Contact section text, name: contactIntro, widget: text, required: false }

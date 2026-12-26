@@ -16,10 +16,11 @@
   "person": {
     "name": "Nazmus Sakib",
     "shortName": "N. Sakib",
-    "designation": "Lecturer in Physics",
+    "designation": "Lecturer",
     "affiliation": "Physics Discipline, Khulna University",
-    "location": "Khulna, Bangladesh",
-    "email": "sakib.ku16@gmail.com",
+    "location": "Physics Discipline, Khulna University, Khulna 9208, Bangladesh",
+    "email": "sakib@phy.ku.ac.bd",
+    "emailAlt": "sakib.ku16@gmail.com",
     "intro": "I study functional nanomaterials, particularly bismuth ferrite and related ferrite systems. My work looks at how composition and synthesis control their structural, optical, magnetic and dielectric properties, and how these materials can be used for photocatalytic and biomedical applications.",
     "focus": [
       "Bismuth ferrite",
@@ -28,7 +29,7 @@
       "Materials characterization"
     ],
     "about": [
-      "I am a Lecturer in Physics in the Physics Discipline at Khulna University, which I joined in December 2026. Before that, I taught undergraduate physics in the Department of Computer Science and Engineering at Northern University of Business and Technology Khulna (NUBTK) from March 2023.",
+      "I am a Lecturer in the Physics Discipline at Khulna University, which I joined in December 2026. Before that, I taught undergraduate physics in the Department of Computer Science and Engineering at Northern University of Business and Technology Khulna (NUBTK) from March 2023.",
       "My research began with my M.Sc. thesis at the Materials Science Division of the Atomic Energy Centre, Dhaka. There, I synthesised nickel-doped sillenite bismuth ferrite and its nanocomposites with multiwalled carbon nanotubes (MWCNTs) by hydrothermal in-situ growth. This work led to first-author publications in Ceramics International and the Journal of Solid State Chemistry. It has since grown into collaborative studies on hydroxyapatite–zirconia biomaterials and rare-earth-doped spinel ferrites.",
       "I hold B.Sc. (Hons) and M.Sc. degrees in Physics from Khulna University. I ranked first in my class in both programmes and completed the M.Sc. with a CGPA of 4.00 out of 4.00. I now aim to extend my work in condensed matter and materials physics through further research and new collaborations."
     ],
@@ -96,7 +97,7 @@
   ],
   "experience": [
     {
-      "role": "Lecturer (Physics)",
+      "role": "Lecturer",
       "org": "Physics Discipline, Khulna University",
       "period": "Dec 2026 – Present",
       "current": true,
