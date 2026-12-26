@@ -1047,7 +1047,7 @@ $('#projFilters').addEventListener('click', e => { const b = e.target.closest('[
 $('#xpList').innerHTML = (D.experience || []).map(x => `<li><span class="d">${esc(x.period)}</span><div><h3>${esc(x.role)}${x.current ? '<span class="cur">Current</span>' : ''}</h3><p class="o">${esc(x.org)}</p>
  ${(x.points || []).length ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></li>`).join('');
 $('#eduList').innerHTML = (D.education || []).map(e => `<li><span class="d">${esc(e.period)}</span><div><h3>${esc(e.degree)}</h3><p class="o">${esc(e.place)}</p>
- ${e.result || e.note ? `<p class="r">${esc(e.result || '')}${e.note ? ` <span>· ${esc(e.note)}</span>` : ''}</p>` : ''}</div></li>`).join('');
+ ${(S.showGrades && e.result) || e.note ? `<p class="r">${S.showGrades && e.result ? esc(e.result) : ''}${e.note ? `${S.showGrades && e.result ? ' ' : ''}<span>${S.showGrades && e.result ? '· ' : ''}${esc(e.note)}</span>` : ''}</p>` : ''}</div></li>`).join('');
 
 /* teaching */
 const safeUrl = u => { u = String(u || '').trim(); return /^https:\/\//i.test(u) || /^\/?assets\//.test(u) ? u : ''; };
